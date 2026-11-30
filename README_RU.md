@@ -315,20 +315,20 @@ MTProto в каждый момент мертва, а многое из того
 описывает списки, поэтому он не может с ними разойтись:
 
 <!-- LIVE:BEGIN -->
-**Последнее обновление:** `2026-11-17T07:44:42Z` · проверено из `US` (`IAD`)
+**Последнее обновление:** `2026-11-30T06:38:21Z` · проверено из `US` (`IAD`)
 
 | Этап | Количество |
 |---|---:|
-| ссылок собрано из всех источников | 5,296 |
-| уникальных серверов (IP:порт) проверено | 3,456 |
-| **прошли проверку во всех 3 раундах** (ссылки) | **2,322** |
-| то же, в **реальных серверах** | **712** (650 IP) |
-| доля самого частого IP среди проверенных ссылок | 429 (18.5%) |
-| доля крупнейшей сети (`191.44.90.0/24`) среди проверенных ссылок | 910 (39.2%) |
+| ссылок собрано из всех источников | 5,575 |
+| уникальных серверов (IP:порт) проверено | 3,526 |
+| **прошли проверку во всех 3 раундах** (ссылки) | **2,428** |
+| то же, в **реальных серверах** | **649** (578 IP) |
+| доля самого частого IP среди проверенных ссылок | 565 (23.3%) |
+| доля крупнейшей сети (`79.176.13.0/24`) среди проверенных ссылок | 698 (28.7%) |
 
-`resilient` 650 · `fast` 165 · `stable` 608 · `verified` 2322 · `faketls` 189 · `secure` 152 · `classic` 326 · `all` 5296
+`resilient` 578 · `fast` 162 · `stable` 539 · `verified` 2428 · `faketls` 207 · `secure` 163 · `classic` 233 · `all` 5575
 
-[🇩🇪 DE 226](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/DE.txt) [🇮🇷 IR 133](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IR.txt) [🇫🇮 FI 104](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FI.txt) [🇳🇱 NL 72](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/NL.txt) [🇭🇰 HK 15](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/HK.txt) [🇷🇺 RU 13](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RU.txt) [🇺🇸 US 13](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/US.txt) [🇸🇪 SE 10](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SE.txt) [🇵🇱 PL 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/PL.txt) [🇫🇷 FR 8](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FR.txt) [🇬🇧 GB 7](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/GB.txt) [🇸🇬 SG 6](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SG.txt)
+[🇮🇷 IR 185](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IR.txt) [🇩🇪 DE 123](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/DE.txt) [🇳🇱 NL 71](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/NL.txt) [🇫🇮 FI 59](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FI.txt) [🇺🇸 US 21](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/US.txt) [🇷🇺 RU 17](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RU.txt) [🇵🇱 PL 13](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/PL.txt) [🇲🇩 MD 12](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/MD.txt) [🇫🇷 FR 11](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FR.txt) [🇭🇰 HK 10](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/HK.txt) [🇮🇱 IL 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IL.txt) [🇬🇧 GB 8](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/GB.txt)
 <!-- LIVE:END -->
 
 **Главные строки — «проверенные ссылки» и «реальные серверы».** В запуске
@@ -409,8 +409,8 @@ MTProto в каждый момент мертва, а многое из того
 - `top100.txt` — подмножество `resilient/`, не повторяет ни ссылок, ни IP, соблюдает заявленное
   ограничение по сетям, а `top50.txt` — ровно его первые 50 строк.
 
-Затем [`tools/check_size.py`](tools/check_size.py) проверяет бюджет размера (всего 4 МиБ,
-1 МиБ на файл). Если любая проверка не проходит, **запуск прерывается и ничего не коммитится** —
+Затем [`tools/check_size.py`](tools/check_size.py) проверяет бюджет размера (всего 8 МиБ,
+2 МиБ на файл). Если любая проверка не проходит, **запуск прерывается и ничего не коммитится** —
 предыдущий хороший релиз остаётся на месте.
 
 Сам проверяющий модуль тестируется на настоящих вещах, а не на заглушках, на раннере GitHub при
