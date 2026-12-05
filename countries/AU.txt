@@ -1,1 +1,2 @@
 tg://proxy?server=au.telechatgram.in&port=8443&secret=ee93347c71bba50740c51ae7052ed6b9e3636c6f7564666c6172652e636f6d
+tg://proxy?server=16.176.166.133&port=443&secret=3a7f339d62b7192c24cfb4cc36d7ed8d
