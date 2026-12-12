@@ -1,0 +1,1 @@
+tg://proxy?server=88.80.148.9&port=443&secret=18547e4beda2985ae56f04779f77049f
