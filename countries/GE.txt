@@ -1,0 +1,1 @@
+tg://proxy?server=91.204.74.37&port=443&secret=eb4112b71cd360fb9c5c25e92595377a
