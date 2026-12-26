@@ -1,0 +1,4 @@
+tg://proxy?server=toga43.sorrelbay.xyz&port=8443&secret=eef17c22a56cac8bd46d12b91f8f9e102f62726f777365722e79616e6465782e7275
+tg://proxy?server=bakes.brambleoven.com&port=8443&secret=eeca397e31ce6913da4d2f8a2476c88eba70696e6572696467652e7061706572746561706f742e636f6d
+tg://proxy?server=catalog.tamarwood.com&port=8443&secret=ee80f03093cb42e410fd7363e500f3fc59616c646572706174682e6272656e6b746563682e636f6d
+tg://proxy?server=petalcinder.heronglade.space&port=443&secret=ee104dfe5da09d676c233f72e6d8daaef4706574726f766963682e7275
