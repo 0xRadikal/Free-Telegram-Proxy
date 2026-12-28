@@ -77,3 +77,24 @@
 - چند کانال (`tgmtproxylol`، `MTProxy4free`، `ProxyFreeMTProto`) ده‌ها «لینک انحصاری» داشتند ولی **۰ سرور انحصاری** — همه ساب‌دامین یک IP. نمونهٔ دیگری از اینکه چرا شمارش بر اساس سرور مهم است.
 - `health.json` در هر اجرا همین ستون‌ها را دوباره حساب می‌کند تا منبع مرده یا تکراری دیده شود.
 
+
+## به‌روزرسانی 2026-12-28
+
+جست‌وجوی GitHub (298 مخزنِ فعال از 20 دسامبر)، فهرست فایل‌های 177 مخزن مرتبط، و 189 فایل با دست‌کم سه لینک معتبر.
+از 99 فید ثابت، 1,517 لینک در استخر ما نبود؛ 836 تا کار می‌کرد، روی 314 سروری که آن روز در استخر ما نبود
+(105 سرور را حتی در 36 ساعت قبلش هم ندیده بودیم). انتخاب حریصانه بر اساس سرور تازه:
+
+| فید | سرور تازه | فاصلهٔ تغییر فایل (میانه) | نتیجه |
+|---|---:|---:|---|
+| `moshraheem-sudo/mtproto-auto-proxies` proxies.txt | **126** | 10 دقیقه | اضافه شد |
+| `yamraj0077/telegram-proxy-bot` mtpro_proxies.txt | **47** | 7.6 ساعت | اضافه شد |
+| `Ashollii/SubHarvest` output/proxies.txt | **42** | 6 ساعت | اضافه شد |
+| `kort0881/telegram-proxy-collector` data/proxy_history.json | **28** | 6 ساعت | اضافه شد |
+| `Iliya3ProX/good_proxies` proxies.txt | **24** | 8.3 ساعت | اضافه شد |
+| `ghafas/Hamyarvpnproxy-Mtproto` sub/all.txt | 13 | 7.3 ساعت | نه؛ سهم کم |
+| `Chumbayoumba/free-mtproto-proxy` all_proxies.txt | 11 | 7 ساعت | نه؛ سهم کم |
+| `suryadev-sm/free-mtproto-proxy-list` proxies.txt | 6 | 30 دقیقه | نه؛ سهم کم |
+
+ارزش منابع قبلی در همان دو هفته (1,416 اجرا، میانهٔ سرور انحصاری): weltimistar-archive ‏130، tgmtproxy ‏84، vestranet ‏41،
+onlymeoneme ‏22، therealwh-eu ‏12، surfboard ‏9، tg-proxy_telegramt ‏4، ryazhapov ‏3. حذف شدند: tgproxypink (404 در همهٔ اجراها)،
+whitegram و t.me/Myporoxy (در هیچ اجرایی سرور انحصاری نداشتند).
