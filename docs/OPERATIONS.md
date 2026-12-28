@@ -63,7 +63,7 @@ exits with code 3 and publishes nothing. If the loss is real, the third run publ
 
 ## Size control
 - Output is replaced, not appended: `main` = source history + exactly **one** output commit (rolling squash).
-- Measured output (2026-11-17): 4,039,355 B raw (~3.9 MiB, 1,023,140 B of it `state.json`), ~590 KiB compressed. `tools/check_size.py` fails above 8 MiB total / 2 MiB per file and warns at 80%.
+- Measured output (2026-12-28): 4,799,016 B raw (~4.6 MiB, 974,784 B of it `state.json`), ~740 KiB compressed. `tools/check_size.py` fails above 8 MiB total / 2 MiB per file and warns at 80%.
 - `verified/` is the only tier with every alias; other tiers keep one link per server IP; `all/` is text only.
 - `state.json` tracks only proxies that passed at least once; history capped at 96 checks, entries forgotten after 7 days, at most 8,000 entries.
 
