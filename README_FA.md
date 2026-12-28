@@ -45,6 +45,8 @@
 
 **روی گوشی، کوتاه‌ترین راه [داشبورد زنده](https://0xradikal.github.io/Free-Telegram-Proxy/fa/) است:** هر ردیف مستقیم در تلگرام باز می‌شود؛ تلگرام مشخصات پروکسی را نشان می‌دهد و فقط کافی است «اتصال پروکسی» (Connect Proxy) را بزنی — بدون کپی کردن، بدون هیچ برنامه‌ای جز خود تلگرام.
 
+ترجیح می‌دهی از تلگرام بیرون نروی؟ ربات [‎@configexBot](https://t.me/configexBot) ← **🛡️ پروکسی رایگان** همین لیست‌ها را با دکمهٔ اتصال یک‌لمسی نشان می‌دهد.
+
 **Top 100** کوتاه‌ترین لیست است: از `resilient` (از هر IP سرور فقط یک لینک) برداشته می‌شود، اول بر اساس **پایداری اثبات‌شده** و بعد بر اساس زمان رفت‌وبرگشت مرتب می‌شود، معمولاً از هر شبکه حداکثر ۵ لینک دارد — و تک‌تک خط‌هایش در **هر سه** دور تست، یک درخواست واقعی را به دیتاسنتر تلگرام رسانده‌اند.
 
 </div>
@@ -145,7 +147,7 @@ https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/con
 
 </details>
 
-ربات **[‎@configexBot](https://t.me/configexBot)** هم ربات استخراج کانفیگ رایگان V2Ray است، داخل خود تلگرام؛ و خبرها و آپدیت‌های هر دو پروژه در کانال **[‎@Raydikalx](https://t.me/Raydikalx)** منتشر می‌شود.
+ربات **[‎@configexBot](https://t.me/configexBot)** هم همین پروکسی‌ها را (دکمهٔ «🛡️ پروکسی رایگان») و کانفیگ رایگان V2Ray را داخل خود تلگرام می‌دهد؛ و خبرها و آپدیت‌های هر دو پروژه در کانال **[‎@Raydikalx](https://t.me/Raydikalx)** منتشر می‌شود.
 
 </div>
 
@@ -175,7 +177,7 @@ https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/con
 | 📦 **`classic`** | لینک‌های `verified` با secret معمولی ۱۶ بایتی، از هر IP یکی | [txt](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/classic/tg.txt) | [txt](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/classic/tme.txt) | [json](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/classic/proxies.json) |
 | 🌐 **`all`** | همهٔ لینک‌های جمع‌شده بدون تکرار — **حتی آن‌هایی که رد شدند** — فقط برای پژوهش | [txt](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/all/tg.txt) | — | — |
 
-**کدام فرمت؟** `tg.txt` لینک‌های `tg://proxy?…` دارد که اپ تلگرام مستقیم بازشان می‌کند. `tme.txt` همان لیست، با همان ترتیب، به شکل لینک وب `https://t.me/proxy?…` است — تقریباً هر جایی که نشانی اینترنتی قابل‌کلیک باشد کار می‌کند. `proxies.json` همان لیست به شکل ردیف‌های ساختاریافته است (`server`، `port`، `secret`، `type`، `ip`، `country`، `asn`، `asn_org`، `rtt_ms`، `uptime`، `checks`، `sources`). هر سه قبل از انتشار با هم تطبیق داده می‌شوند ([پایین‌تر](#release-checks) را ببین). فایل قدیمی `top50.txt` برای کاربران قبلی نگه داشته شده و دقیقاً ۵۰ خط اول `top100.txt` است.
+**کدام فرمت؟** `tg.txt` لینک‌های `tg://proxy?…` دارد که اپ تلگرام مستقیم بازشان می‌کند. `tme.txt` همان لیست، با همان ترتیب، به شکل لینک وب `https://t.me/proxy?…` است — تقریباً هر جایی که نشانی اینترنتی قابل‌کلیک باشد کار می‌کند. `proxies.json` همان لیست به شکل ردیف‌های ساختاریافته است (`server`، `port`، `secret`، `type`، `ip`، `country`، `asn`، `asn_org`، `rtt_ms`، `uptime`، `checks`، `sources` — مقدار `["memory"]` یعنی لینک در دو روز اخیر کار کرده ولی الان در هیچ منبعی نیست). هر سه قبل از انتشار با هم تطبیق داده می‌شوند ([پایین‌تر](#release-checks) را ببین). فایل قدیمی `top50.txt` برای کاربران قبلی نگه داشته شده و دقیقاً ۵۰ خط اول `top100.txt` است.
 
 ## 📋 همهٔ نشانی‌ها برای کپی
 
@@ -307,7 +309,7 @@ workflow بعد از هر انتشار، کش پرکاربردترین فایل�
 | **رسیدن به دیتاسنتر** | آیا **یک دیتاسنتر واقعی تلگرام از داخل پروکسی به `req_pq_multi` جواب می‌دهد** و nonceای را که همین الان ساختیم برمی‌گرداند؟ | handshake کامل، **۳ بار** |
 | **رتبه‌بندی** | کدام لینک‌ها *همهٔ* دورها را روی *همهٔ* نشانی‌ها پاس کردند — و کدام‌ها همان یک دستگاه‌اند؟ | فقط مرتب‌سازی |
 
-لینک فقط وقتی وارد `verified/` می‌شود که **همهٔ** دورها را پاس کرده باشد — نه فقط بهترین دورش را. اگر یک دامنه به چند IPv4 resolve شود، **همهٔ** آن‌ها باید پاس شوند؛ چون اپ تلگرام به اولین نشانی‌ای که DNS برمی‌گرداند وصل می‌شود و DNS چرخشی این ترتیب را بین کاربران عوض می‌کند.
+لینک فقط وقتی وارد `verified/` می‌شود که **همهٔ** دورها را پاس کرده باشد — نه فقط بهترین دورش را. اگر یک دامنه به چند IPv4 resolve شود، **همهٔ** آن‌ها باید پاس شوند؛ چون اپ تلگرام به اولین نشانی‌ای که DNS برمی‌گرداند وصل می‌شود و DNS چرخشی این ترتیب را بین کاربران عوض می‌کند. نشانی‌ها بین سه دور پخش می‌شوند تا هر کدام در هر اجرا تست شود.
 
 </div>
 
@@ -320,20 +322,21 @@ workflow بعد از هر انتشار، کش پرکاربردترین فایل�
 این بخش عکس نیست. ربات در هر اجرا آن را از همان `index.json` که لیست‌ها را توصیف می‌کند می‌سازد، پس نمی‌تواند با آن‌ها ناهماهنگ شود:
 
 <!-- LIVE:BEGIN -->
-**آخرین به‌روزرسانی:** `2026-12-28T21:38:49Z` · محل تست: `US` (`SEA`)
+**آخرین به‌روزرسانی:** `2026-12-28T22:09:13Z` · محل تست: `US` (`ORD`)
 
 | مرحله | تعداد |
 |---|---:|
-| لینک جمع‌آوری‌شده از همهٔ منابع | 5,516 |
-| سرور یکتا (IP:پورت) که تست شد | 3,947 |
-| **تأییدشده در همهٔ 3 دور** (لینک) | **1,561** |
-| همان‌ها، بر حسب **سرور واقعی** | **773** (720 IP) |
-| سهم پرتکرارترین IP از لینک‌های تأییدشده | 117 (7.5%) |
-| سهم بزرگ‌ترین شبکه (`AS24940`) از لینک‌های تأییدشده | 506 (32.4%) |
+| لینک در این دور (همهٔ منابع، بدون تکرار) | 6,475 |
+| … از این تعداد به‌یادمانده: در ۲ روز اخیر کار کرده، ولی الان در هیچ منبعی نیست | 31 |
+| سرور یکتا (IP:پورت) که تست شد | 4,284 |
+| **تأییدشده در همهٔ 3 دور** (لینک) | **2,765** |
+| همان‌ها، بر حسب **سرور واقعی** | **1,052** (937 IP) |
+| سهم پرتکرارترین IP از لینک‌های تأییدشده | 145 (5.2%) |
+| سهم بزرگ‌ترین شبکه (`AS24940`) از لینک‌های تأییدشده | 703 (25.4%) |
 
-`resilient` 720 · `fast` 191 · `stable` 624 · `verified` 1561 · `faketls` 200 · `secure` 139 · `classic` 395 · `all` 5516
+`resilient` 937 · `fast` 238 · `stable` 765 · `verified` 2765 · `faketls` 244 · `secure` 203 · `classic` 517 · `all` 6475
 
-[🇮🇷 IR 345](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IR.txt) [🇩🇪 DE 124](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/DE.txt) [🇳🇱 NL 65](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/NL.txt) [🇫🇮 FI 58](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FI.txt) [🇺🇸 US 22](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/US.txt) [🇭🇰 HK 19](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/HK.txt) [🇵🇱 PL 17](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/PL.txt) [🇷🇺 RU 12](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RU.txt) [🇫🇷 FR 10](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FR.txt) [🇸🇪 SE 7](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SE.txt) [🇸🇬 SG 7](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SG.txt) [🇬🇧 GB 6](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/GB.txt)
+[🇮🇷 IR 448](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IR.txt) [🇩🇪 DE 161](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/DE.txt) [🇳🇱 NL 90](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/NL.txt) [🇫🇮 FI 74](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FI.txt) [🇺🇸 US 27](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/US.txt) [🇵🇱 PL 26](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/PL.txt) [🇭🇰 HK 22](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/HK.txt) [🇷🇺 RU 15](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RU.txt) [🇫🇷 FR 11](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FR.txt) [🇬🇧 GB 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/GB.txt) [🇷🇴 RO 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RO.txt) [🇸🇪 SE 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SE.txt)
 <!-- LIVE:END -->
 
 **دو ردیف مهم «لینک‌های تأییدشده» و «سرورهای واقعی» است.** در اجرای `2026-10-28T15:54:58Z` (تست از 🇺🇸 آمریکا، colo کلادفلر `ORD`)، **۱٬۹۱۹** لینک تأییدشده فقط به **۴۰۹** سرور روی **۳۶۶** IP می‌رسیدند — و یک IP به‌تنهایی **۱٬۰۳۳** تا از آن‌ها را داشت (**۵۳٫۸٪**). شمردن لینک به‌تنهایی تعداد IPهای متمایز سرور را **۵٫۲ برابر** بیشتر نشان می‌داد. همین فاصله کل دلیل وجود `resilient/` (از هر IP یک لینک) و سقف شبکه در Top 100 است.
@@ -523,7 +526,7 @@ git هیچ blobای را فراموش نمی‌کند. هر اجرای زمان�
 - **`--force-with-lease`، هرگز `--force` خالی.** انتشار روی همان شاخه‌ای انجام می‌شود که انسان‌ها رویش کامیت می‌کنند؛ force-push ساده ممکن است کارشان را پاک کند. با lease، push درگیر رد می‌شود، مرحله دوباره لنگر را پیدا می‌کند و تلاش می‌کند (تا ۵ بار).
 - **محافظ برگشت کد.** هر مسیری که بین لنگر و نوک شاخه فرق دارد بررسی می‌شود؛ اگر چیزی بیرون از مجموعهٔ خروجی عوض شده باشد، مرحله به‌جای برگرداندن کد کسی، از انتشار خودداری می‌کند.
 - **آگاه از checkout کم‌عمق.** checkout فقط ۲ کامیت می‌گیرد؛ اگر لنگر بین آن‌ها نباشد، مرحله کم‌کم عمیق‌تر می‌شود (۲ ← ۴ ← ۸ ← ۳۲ ← ۱۲۸) تا پیدایش کند، به‌جای این‌که هر ۱۵ دقیقه کل تاریخچه را clone کند.
-- **در هر خطایی بسته می‌ماند.** نبودن `index.json`، `health.json`، `verified/`، `resilient/` یا لیست‌های برتر، رد شدن بررسی‌کننده، رد شدن سقف حجم یا درختی که فایل‌های اصلی کد را نداشته باشد، انتشار را متوقف می‌کند و نسخهٔ سالم قبلی را سر جایش نگه می‌دارد.
+- **در هر خطایی بسته می‌ماند.** نبودن `index.json`، `health.json`، `verified/`، `resilient/` یا لیست‌های برتر، رد شدن بررسی‌کننده، رد شدن سقف حجم، اجرایی که ناگهان کمتر از نصف سرورهای نسخهٔ قبلی را پیدا کند یا درختی که فایل‌های اصلی کد را نداشته باشد، انتشار را متوقف می‌کند و نسخهٔ سالم قبلی را سر جایش نگه می‌دارد.
 - **بدون حلقهٔ بی‌پایان.** workflow به‌روزرسانی هیچ trigger از نوع `push` ندارد، ربات هیچ‌وقت مسیرهایی را که CI یا Pages را راه می‌اندازند تغییر نمی‌دهد، و push با `GITHUB_TOKEN` اجرای جدیدی شروع نمی‌کند.
 
 ### 🧊 خروجی عمداً قطعی است
@@ -539,7 +542,7 @@ rolling squash تاریخچه را محدود می‌کند؛ قطعی بودن 
 
 ### 🩹 یک نکتهٔ صادقانه
 
-کامیت خروجی‌ای که یک کامیت انسانی رویش ساخته می‌شود، برای همیشه در تاریخچه می‌ماند (برای همین log بالا هنوز `967e1c3` را نشان می‌دهد). پس تاریخچه **به ازای هر کامیت انسانی** یک عکس خروجی بزرگ‌تر می‌شود، نه به ازای هر اجرا — حجم مخزن امروز کمتر از ۳ مگابایت است. هیچ چیزی بازنویسی نمی‌شود؛ clone‌ها و لینک‌های موجود معتبر می‌مانند.
+کامیت خروجی‌ای که یک کامیت انسانی رویش ساخته می‌شود، برای همیشه در تاریخچه می‌ماند (برای همین log بالا هنوز `967e1c3` را نشان می‌دهد). پس تاریخچه **به ازای هر کامیت انسانی** یک عکس خروجی بزرگ‌تر می‌شود، نه به ازای هر اجرا — حجم مخزن امروز حدود ۶ مگابایت است. هیچ چیزی بازنویسی نمی‌شود؛ clone‌ها و لینک‌های موجود معتبر می‌مانند.
 
 </div>
 
@@ -589,7 +592,7 @@ https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/health.json
 
 <div dir="rtl">
 
-در هر اجرا از نو ساخته می‌شود. برای هر کدام از ۲۴ منبع `status` (`ok` / `empty` / `fail`)، کد HTTP، تعداد تلاش، زمان پاسخ، تعداد پروکسی‌هایی که فهرست کرده، تعداد تأییدشده‌ها و آخرین خطا را ثبت می‌کند — تا منبعی که مرده یا عوض شده فوراً دیده شود، نه این‌که بی‌صدا خروجی را کوچک کند.
+در هر اجرا از نو ساخته می‌شود. برای هر منبع `status` (`ok` / `empty` / `fail`)، کد HTTP، تعداد تلاش، زمان پاسخ، تعداد پروکسی‌هایی که فهرست کرده، تعداد تأییدشده‌ها و آخرین خطا را ثبت می‌کند — تا منبعی که مرده یا عوض شده فوراً دیده شود، نه این‌که بی‌صدا خروجی را کوچک کند.
 
 عددها از همان دستگاهی می‌آیند که نسخه را ساخته، نه از این README. این همان فایلِ اجرای بالاست، خلاصه‌شده:
 
@@ -638,12 +641,12 @@ https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/health.json
 
 # ⚙️ چطور کار می‌کند
 
-1. **دانلود** — ۲۴ منبع هم‌زمان دانلود می‌شوند: ۱۶ فایل raw از GitHub و ۸ کانال عمومی تلگرام که از طریق پیش‌نمایش عمومی وب‌شان خوانده می‌شوند (بدون ورود، بدون کلید API). خطاهای موقت دوباره امتحان می‌شوند، اما با اولین خطای 4xx متوقف می‌شود تا نشانی مرده *گزارش* شود، نه این‌که پشت سر هم کوبیده شود.
+1. **دانلود** — ۲۶ منبع هم‌زمان دانلود می‌شوند: ۱۹ فایل raw از GitHub و ۷ کانال عمومی تلگرام که از طریق پیش‌نمایش عمومی وب‌شان خوانده می‌شوند (بدون ورود، بدون کلید API). خطاهای موقت، از جمله «درخواست بیش از حد»، دوباره امتحان می‌شوند؛ اما نشانی مرده (404) فقط *گزارش* می‌شود، نه این‌که پشت سر هم کوبیده شود.
 2. **پارس** — هر secret دقیقاً با قاعده‌های TDLib پارس می‌شود (معمولی، `dd`، `ee`؛ hex و base64). هر چیزی که خود تلگرام رد می‌کرد همین‌جا کنار گذاشته می‌شود.
 3. **حذف تکراری‌ها** — لینک‌ها بر اساس `(server, port, secret)` یکی می‌شوند؛ همهٔ منابعی که یک پروکسی را فهرست کرده‌اند به خاطر سپرده می‌شوند، و همین آمار leave-one-out منابع را ممکن می‌کند.
-4. **Resolve** — هر دامنه resolve می‌شود؛ هر نشانی غیرعمومی لینک را رد می‌کند، و همهٔ IPv4ها تست می‌شوند، نه فقط اولی.
-5. **تست ×۳** — TCP، HMAC در FakeTLS در صورت نیاز، بعد رساندن `req_pq_multi` به یک دیتاسنتر تلگرام و بررسی nonce ما در پاسخ. سه دور با فاصلهٔ ۲۰ ثانیه؛ هر هدف متمایز در هر دور یک بار تست می‌شود و لینک‌هایی که قبلاً رد شده‌اند دوباره تست نمی‌شوند.
-6. **به خاطر سپردن** — برای هر پروکسی یک بیت قبول/رد به `state.json` اضافه می‌شود (۹۶ اجرای آخر، حدود یک روز؛ پروکسی‌هایی که ۷ روز دیده نشوند فراموش می‌شوند).
+4. **Resolve** — هر دامنه resolve می‌شود؛ هر نشانی غیرعمومی لینک را رد می‌کند، و همهٔ IPv4ها تست می‌شوند، نه فقط اولی. اگر جوابی نیاید یا نشانی خصوصی باشد، اول با DNS رمزشده دوباره پرسیده می‌شود؛ چون فیلترینگ ایران برای خیلی از دامنه‌هایی که DNSشان در ایران است جواب جعلی `10.10.34.36` می‌فرستد.
+5. **تست ×۳** — TCP، HMAC در FakeTLS در صورت نیاز (با همان ClientHello اپ رسمی امروز)، بعد رساندن `req_pq_multi` به یک دیتاسنتر تلگرام و بررسی nonce ما در پاسخ. سه دور با فاصلهٔ ۲۰ ثانیه. لینکی که رد شود دوباره تست نمی‌شود؛ فقط لینکی که سالم بودنش ثابت شده، در همان دور یک فرصت دوم دارد. به هر شبکه حداکثر ۱۰ اتصال تازه در ثانیه زده می‌شود: وقتی سریع‌تر تست می‌کردیم، دو اپراتور بزرگ نصف بسته‌هایمان را دور می‌ریختند و در یک اجرا حدود ۴۷۰ لینک سالم مرده به نظر می‌رسید.
+6. **به خاطر سپردن** — برای هر پروکسی یک بیت قبول/رد به `state.json` اضافه می‌شود (۹۶ اجرای آخر، حدود یک روز؛ پروکسی‌هایی که ۷ روز دیده نشوند فراموش می‌شوند). لینکی که در دو روز اخیر کار کرده، حتی اگر دیگر در هیچ منبعی نباشد باز هم تست می‌شود: لیست‌های عمومی خیلی زود عوض می‌شوند و از ۱٬۴۳۲ لینک تأییدشده‌ای که در ۳۶ ساعت کنار گذاشته بودند، ۱٬۳۱۴ تا هنوز کار می‌کرد (۲۸ دسامبر ۲۰۲۶).
 7. **رتبه‌بندی** — `verified` ← از هر IP یک لینک (`resilient`) ← `stable`، `fast`، دسته‌های نوع secret، کشورها (DB-IP Lite) و Top 100 با سقف شبکه‌اش.
 8. **انتشار** — بررسی‌کننده‌ها و سقف حجم، کامیت rolling-squash روی `main`، پاک کردن کش jsDelivr، و بخش زندهٔ همین README.
 
@@ -651,7 +654,7 @@ https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/health.json
 
 cron مربوط به `schedule:` در GitHub بدون تضمین است و در ساعت‌های شلوغ اغلب با تأخیر اجرا می‌شود یا اصلاً اجرا نمی‌شود. برای حفظ یک ریتم ثابت، این مخزن **سه لایه** دارد:
 
-1. **`repository_dispatch` از یک تایمر روی سرور** — یک تایمر کوچک systemd که همیشه روشن است، هر ۱۵ دقیقه یک رویداد `update-now` می‌فرستد. کار دیگری نمی‌کند: همهٔ جمع‌آوری، تست و انتشار روی GitHub Actions انجام می‌شود. از ۱۰۰ اجرای اخیر به‌روزرسانی (۲۷ تا ۲۸ اکتبر ۲۰۲۶)، ۹۵ اجرا این‌طور و ۵ اجرا با cron شروع شدند — همه موفق.
+1. **`repository_dispatch` از یک سرور همیشه‌روشن** — یک زمان‌بند کوچک هر ۱۵ دقیقه یک رویداد `update-now` می‌فرستد. کار دیگری نمی‌کند: همهٔ جمع‌آوری، تست و انتشار روی GitHub Actions انجام می‌شود. از ۳٬۳۶۴ اجرایی که GitHub در ۲۸ دسامبر ۲۰۲۶ نشان می‌داد، ۳٬۲۵۲ اجرا این‌طور، ۱۰۸ اجرا با cron و ۴ اجرا دستی شروع شدند.
 2. **دروازهٔ تازگی** — هر اجرا اول `index.json` را از نوک شاخهٔ remote می‌خواند و اگر کمتر از ۱۳ دقیقه از آن گذشته باشد (۸ دقیقه برای dispatch تایمر) فوراً خارج می‌شود؛ پس triggerهای پشت سر هم یک اجرا می‌شوند: نه اجرای بیهوده، نه به‌روزرسانی دوباره.
 3. **cron پشتیبان GitHub** (`4,19,34,49 * * * *`) — دور از ابتدای ساعت، تا اگر سرور خاموش بود لیست باز هم به‌روز شود. اجرای دستی `workflow_dispatch` (با گزینهٔ اختیاری `force`) هم پشتیبانی می‌شود.
 
@@ -772,7 +775,7 @@ python -m tgproxy --out ./output          # --rounds 3 --gap 20 by default
 
 ## 🙌 منابع
 
-از همهٔ نگه‌دارندگان منابع ممنونیم. **۲۴ منبعی که الان جمع می‌شوند** لیست‌های عمومی Airuop، Argh94، MustafaBaqer، SoliSpirit، Surfboardv2ray، Therealwh، dubblebyte، onlymeoneme، ryazhapov، shablin، tgmtproxy، tgproxypink، weltimistar777-crypto و whitegramseo در GitHub، و کانال‌های عمومی تلگرام proxy_telegramt، ProxyMTProto، proxy_mtm، MTPROTO_MTPROXY_Telegram، TelMTProto، Myporoxy، TProxyRU و mtp4tg هستند. دادهٔ کشور و ASN نشانی‌های IP: [DB-IP](https://db-ip.com) Lite (CC BY 4.0).
+از همهٔ نگه‌دارندگان منابع ممنونیم. **۲۶ منبعی که الان جمع می‌شوند** لیست‌های عمومی Airuop، Argh94، Ashollii، Iliya3ProX، MustafaBaqer، SoliSpirit، Surfboardv2ray، Therealwh، dubblebyte، kort0881، moshraheem-sudo، onlymeoneme، ryazhapov، shablin، tgmtproxy، weltimistar777-crypto و yamraj0077 در GitHub، و کانال‌های عمومی تلگرام proxy_telegramt، ProxyMTProto، proxy_mtm، MTPROTO_MTPROXY_Telegram، TelMTProto، TProxyRU و mtp4tg هستند. دادهٔ کشور و ASN نشانی‌های IP: [DB-IP](https://db-ip.com) Lite (CC BY 4.0).
 
 هر منبع قبل از اضافه شدن دانلود و اندازه‌گیری شد. لیست‌هایی که اندازه‌گیری شدند و اضافه **نشدند** — چون بایت‌به‌بایت با منبع دیگری یکسان بودند، هیچ سروری نداشتند که منابع دیگر نداشته باشند، رمزنگاری‌شده بودند، کلاینت غیرمرورگر را مسدود می‌کردند یا دیگر وجود ندارند — با دلیلشان در انتهای [`tgproxy/sources.py`](tgproxy/sources.py) فهرست شده‌اند تا کسی اشتباهی دوباره اضافه‌شان نکند.
 
@@ -805,7 +808,7 @@ python -m tgproxy --out ./output          # --rounds 3 --gap 20 by default
 </td>
 <td width="260" valign="top">
 
-**🤖 [‎@configexBot](https://t.me/configexBot)** — ربات رایگان استخراج کانفیگ V2Ray نویسنده، داخل خود تلگرام.
+**🤖 [‎@configexBot](https://t.me/configexBot)** — ربات رایگان نویسنده: پروکسی‌های همین لیست با دکمهٔ اتصال یک‌لمسی، و استخراج کانفیگ V2Ray.
 
 </td>
 <td width="260" valign="top">

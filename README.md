@@ -35,6 +35,8 @@
 
 **On a phone, the shortest path is the [live dashboard](https://0xradikal.github.io/Free-Telegram-Proxy/):**
 every row opens straight in Telegram and asks **Connect proxy?** — no copying, no app besides Telegram.
+Prefer to stay inside Telegram? [@configexBot](https://t.me/configexBot) → **🛡️ Free Proxy** shows the
+same lists as tap-to-connect buttons.
 
 **The Top 100** is the shortest list: it is drawn from `resilient` (one link per server IP),
 ranked by proven uptime and then by round-trip time, normally at most 5 links per network — and
@@ -150,7 +152,8 @@ distinct machines are behind it.
 `tme.txt` is the same list, in the same order, as `https://t.me/proxy?…` web links — they are
 clickable almost everywhere a URL is. `proxies.json` is the same list as structured rows
 (`server`, `port`, `secret`, `type`, `ip`, `country`, `asn`, `asn_org`, `rtt_ms`, `uptime`,
-`checks`, `sources`). All three are cross-checked against each other before publishing (see
+`checks`, `sources` — `["memory"]` marks a link that worked in the last two days but that no
+source lists right now). All three are cross-checked against each other before publishing (see
 [below](#-every-release-is-checked-before-it-is-published)). The legacy `top50.txt` is kept
 as the first 50 lines of `top100.txt` for existing users.
 
@@ -274,7 +277,8 @@ pool, and each one throws away work the next stage would have wasted:
 A link reaches `verified/` only if it passed **every** round — never just its best one. If a
 hostname resolves to several IPv4 addresses, **every** address must pass, because a Telegram
 client dials whichever address its resolver returns first and round-robin DNS rotates that
-order between users.
+order between users. The addresses are spread over the three rounds, so each one is tested in
+every run.
 
 <a id="live-verification-snapshot"></a>
 
@@ -284,20 +288,21 @@ This block is not a screenshot. The bot regenerates it on every run from the sam
 that describes the lists, so it cannot drift from them:
 
 <!-- LIVE:BEGIN -->
-**Last update:** `2026-12-28T21:38:49Z` · tested from `US` (Cloudflare colo `SEA`)
+**Last update:** `2026-12-28T22:09:13Z` · tested from `US` (Cloudflare colo `ORD`)
 
 | Stage | Count |
 |---|---:|
-| links collected from all sources | 5,516 |
-| unique servers (IP:port) probed | 3,947 |
-| **verified in all 3 rounds** (links) | **1,561** |
-| the same, counted as **real servers** | **773** (720 IPs) |
-| largest single IP's share of verified links | 117 (7.5%) |
-| largest network's (`AS24940`) share of verified links | 506 (32.4%) |
+| links in this run (all sources, deduplicated) | 6,475 |
+| … of them remembered: worked in the last 2 days, but no source lists them now | 31 |
+| unique servers (IP:port) probed | 4,284 |
+| **verified in all 3 rounds** (links) | **2,765** |
+| the same, counted as **real servers** | **1,052** (937 IPs) |
+| largest single IP's share of verified links | 145 (5.2%) |
+| largest network's (`AS24940`) share of verified links | 703 (25.4%) |
 
-`resilient` 720 · `fast` 191 · `stable` 624 · `verified` 1561 · `faketls` 200 · `secure` 139 · `classic` 395 · `all` 5516
+`resilient` 937 · `fast` 238 · `stable` 765 · `verified` 2765 · `faketls` 244 · `secure` 203 · `classic` 517 · `all` 6475
 
-[🇮🇷 IR 345](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IR.txt) [🇩🇪 DE 124](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/DE.txt) [🇳🇱 NL 65](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/NL.txt) [🇫🇮 FI 58](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FI.txt) [🇺🇸 US 22](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/US.txt) [🇭🇰 HK 19](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/HK.txt) [🇵🇱 PL 17](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/PL.txt) [🇷🇺 RU 12](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RU.txt) [🇫🇷 FR 10](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FR.txt) [🇸🇪 SE 7](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SE.txt) [🇸🇬 SG 7](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SG.txt) [🇬🇧 GB 6](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/GB.txt)
+[🇮🇷 IR 448](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IR.txt) [🇩🇪 DE 161](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/DE.txt) [🇳🇱 NL 90](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/NL.txt) [🇫🇮 FI 74](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FI.txt) [🇺🇸 US 27](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/US.txt) [🇵🇱 PL 26](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/PL.txt) [🇭🇰 HK 22](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/HK.txt) [🇷🇺 RU 15](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RU.txt) [🇫🇷 FR 11](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FR.txt) [🇬🇧 GB 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/GB.txt) [🇷🇴 RO 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RO.txt) [🇸🇪 SE 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SE.txt)
 <!-- LIVE:END -->
 
 **The two rows that matter are "verified links" and "real servers".** In the run of
@@ -521,8 +526,9 @@ Each safety property below is enforced by the publish step of
   them the step deepens progressively (2 → 4 → 8 → 32 → 128) until it appears, instead of
   cloning the whole history every 15 minutes.
 - **Fail-closed everywhere.** Missing `index.json`, `health.json`, `verified/`, `resilient/` or
-  top lists, a failed validator, a blown size budget, or a tree missing core source files
-  aborts the publish and leaves the previous good release in place.
+  top lists, a failed validator, a blown size budget, a run that suddenly finds fewer than half
+  of the last release's servers, or a tree missing core source files aborts the publish and
+  leaves the previous good release in place.
 - **No recursion.** The update workflow has no `push` trigger, the bot never writes the paths
   that trigger CI or Pages, and pushes made with `GITHUB_TOKEN` do not start new workflow runs.
 
@@ -545,7 +551,7 @@ the files stop changing: RTT and pass/fail are re-measured every run. It means t
 
 The output commit that a human commit is built on stays in history permanently (that is why
 the log above still shows `967e1c3`). History therefore grows by one output snapshot **per
-human commit**, not per run — the repository is about 2 MB today. Nothing is ever rewritten;
+human commit**, not per run — the repository is about 6 MB today. Nothing is ever rewritten;
 existing clones and links stay valid.
 
 ---
@@ -579,7 +585,7 @@ Handle a missing tier gracefully: a tier with no qualifying proxies is absent, n
 https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/health.json
 ```
 
-Regenerated every run. For each of the 24 sources it records `status` (`ok` / `empty` /
+Regenerated every run. For each source it records `status` (`ok` / `empty` /
 `fail`), HTTP code, attempt count, latency, how many proxies it listed, how many of those
 were verified, and the last error — so a dead or changed upstream is visible immediately
 instead of silently shrinking the output.
@@ -635,20 +641,28 @@ detail.
 
 # ⚙️ How it works
 
-1. **Fetch** — 24 sources downloaded concurrently: 16 GitHub raw files and 8 public Telegram
+1. **Fetch** — 26 sources downloaded concurrently: 19 GitHub raw files and 7 public Telegram
    channels read through their public web preview (no login, no API key). Retries transient
-   errors, but stops at the first 4xx so a dead URL is *reported*, not hammered.
+   errors, “too many requests” included, but stops at a 404 so a dead URL is *reported*, not
+   hammered.
 2. **Parse** — every secret is parsed with TDLib's exact rules (classic, `dd`, `ee`; hex and
    base64). Anything Telegram itself would reject is dropped here.
 3. **Dedup** — links are merged by `(server, port, secret)`; every source that listed a proxy is
    remembered, which is what makes the leave-one-out source statistics possible.
 4. **Resolve** — every hostname is resolved; any non-public address rejects the link, and every
-   IPv4 address is tested, not just the first one.
-5. **Probe ×3** — TCP, FakeTLS HMAC where relevant, then `req_pq_multi` relayed to a Telegram
-   DC and our nonce checked in the reply. Three rounds, 20 s apart; each distinct target is
-   dialled once per round, and links that already failed are not dialled again.
+   IPv4 address is tested, not just the first one. A failed lookup or a private address gets a
+   second opinion over encrypted DNS first: Iran's filter forges `10.10.34.36` into the answers for
+   many names whose DNS servers are in Iran.
+5. **Probe ×3** — TCP, FakeTLS HMAC where relevant (with the ClientHello of the current official
+   client), then `req_pq_multi` relayed to a Telegram DC and our nonce checked in the reply.
+   Three rounds, 20 s apart. A link that fails is not dialled again, except that one known to
+   work gets a second try in the same round. At most 10 new connections per second go to one
+   network: tested faster, two large operators dropped half of our packets, and about 470
+   working links looked dead in a single run.
 6. **Remember** — one pass/fail bit per proxy is appended to `state.json` (the last 96 runs,
-   about a day; proxies unseen for 7 days are forgotten).
+   about a day; proxies unseen for 7 days are forgotten). A link that worked in the last two
+   days is tested again even when no source lists it any more: public lists rotate quickly, and
+   of 1,432 verified links they had dropped within 36 hours, 1,314 still worked (2026-12-28).
 7. **Rank** — `verified` → one link per IP (`resilient`) → `stable`, `fast`, the secret-type
    tiers, countries (DB-IP Lite) and the Top 100 with its network cap.
 8. **Publish** — validators and size budget, rolling-squash commit to `main`, jsDelivr purge,
@@ -659,10 +673,10 @@ detail.
 GitHub's `schedule:` cron is best-effort and is frequently delayed or skipped during busy
 periods. To hold a steady cadence anyway, this repository uses **three layers**:
 
-1. **`repository_dispatch` from a server timer** — a tiny always-on systemd timer sends one
+1. **`repository_dispatch` from an always-on server** — a small scheduler sends one
    `update-now` event every 15 minutes. It does nothing else: all collection, testing and
-   publishing runs on GitHub Actions. Of the last 60 update runs, 58 were started this way
-   and 2 by cron — all successful.
+   publishing runs on GitHub Actions. Of the 3,364 update runs GitHub listed on 2026-12-28,
+   3,252 were started this way, 108 by cron and 4 by hand.
 2. **Freshness gate** — each run first reads `index.json` from the remote tip and exits
    immediately if it is less than 13 minutes old (8 minutes for the timer's dispatch), so
    back-to-back triggers collapse into one run: no wasted runs, no double updates.
@@ -770,11 +784,12 @@ DB-IP attribution for country/ASN data.
 
 ## 🙌 Sources
 
-Thanks to every upstream maintainer. The **24 sources currently aggregated** are public lists
-from Airuop, Argh94, MustafaBaqer, SoliSpirit, Surfboardv2ray, Therealwh, dubblebyte,
-onlymeoneme, ryazhapov, shablin, tgmtproxy, tgproxypink, weltimistar777-crypto and
-whitegramseo on GitHub, and the public Telegram channels proxy_telegramt, ProxyMTProto,
-proxy_mtm, MTPROTO_MTPROXY_Telegram, TelMTProto, Myporoxy, TProxyRU and mtp4tg. IP country and
+Thanks to every upstream maintainer. The **26 sources currently aggregated** are public lists
+from Airuop, Argh94, Ashollii, Iliya3ProX, MustafaBaqer, SoliSpirit, Surfboardv2ray, Therealwh,
+dubblebyte, kort0881, moshraheem-sudo, onlymeoneme, ryazhapov, shablin, tgmtproxy,
+weltimistar777-crypto and yamraj0077 on GitHub, and the public Telegram channels
+proxy_telegramt, ProxyMTProto, proxy_mtm, MTPROTO_MTPROXY_Telegram, TelMTProto, TProxyRU and
+mtp4tg. IP country and
 ASN data: [DB-IP](https://db-ip.com) Lite (CC BY 4.0).
 
 Every source was fetched and measured before it was added. Lists that were measured and
@@ -817,8 +832,8 @@ community around this and the sister project.
 </td>
 <td width="260" valign="top">
 
-**🤖 [@configexBot](https://t.me/configexBot)** — the author's free V2Ray config extractor bot,
-right inside Telegram.
+**🤖 [@configexBot](https://t.me/configexBot)** — the author's free bot: the proxies of this
+list as tap-to-connect buttons, and a V2Ray config extractor.
 
 </td>
 <td width="260" valign="top">
