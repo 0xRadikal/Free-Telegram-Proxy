@@ -124,3 +124,32 @@ def test_invalid_json_row_is_reported_not_crash(tmp_path):
     p.write_text(json.dumps(rows))
     r = _run(d)
     assert r.returncode == 1 and "invalid rows" in r.stdout and "Traceback" not in r.stderr
+
+
+# ── audit round 8: "advertises exactly the files that exist" was not checked everywhere ──
+
+@pytest.mark.parametrize("path", ["countries/ZZ.txt", "secure/tg.txt", "stable/proxies.json"])
+def test_unadvertised_file_rejected(tmp_path, path):
+    d = _good(tmp_path)
+    (d / path).parent.mkdir(exist_ok=True)
+    (d / path).write_text("tg://proxy?server=a.example&port=443&secret=" + "00" * 16 + "\n")
+    r = _run(d)
+    assert r.returncode == 1 and path.split("/")[0] in r.stdout
+
+
+def test_all_tier_with_a_wrong_line_count_rejected(tmp_path):
+    d = _good(tmp_path)
+    f = d / "all" / "tg.txt"
+    f.write_text("\n".join(f.read_text().splitlines()[:1]) + "\n")
+    r = _run(d)
+    assert r.returncode == 1 and "all/tg.txt has 1 lines" in r.stdout
+
+
+@pytest.mark.parametrize("line", ["tg://proxy?server=bad&port=0&secret=zz",
+                                  "tg://proxy?server=stranger.example&port=443&secret=" + "00" * 16])
+def test_country_file_with_a_foreign_or_broken_line_rejected(tmp_path, line):
+    d = _good(tmp_path)
+    f = d / "countries" / "DE.txt"
+    f.write_text("\n".join([line] + f.read_text().splitlines()[1:]) + "\n")
+    r = _run(d)
+    assert r.returncode == 1 and "countries/DE.txt" in r.stdout

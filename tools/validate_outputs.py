@@ -4,7 +4,9 @@ Checks:
   * every line of every tg.txt / tme.txt re-parses with the TDLib-exact parser
   * tg.txt and tme.txt of a tier describe the same proxies in the same order
   * proxies.json rows match tg.txt (same identity, same order)
-  * no tier file is empty; index.json advertises exactly the files that exist
+  * no tier file is empty; index.json advertises exactly the files that exist,
+    with the counts they have
+  * countries/XX.txt: subset of resilient, all rows of that country
   * resilient/fast/... contain at most one link per IP
   * top100.txt: subset of resilient, no repeated link/IP, at most
     top100_info.network_cap links per network; top50.txt = its first 50 lines
@@ -18,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from types import SimpleNamespace  # noqa: E402
 
 from tgproxy.links import from_args, parse_link  # noqa: E402
-from tgproxy.publish import TOP_ALIAS_N, network_of  # noqa: E402
+from tgproxy.publish import OUTPUT_DIRS, TOP_ALIAS_N, network_of  # noqa: E402
 
 PER_IP_TIERS = ("resilient", "fast", "stable", "faketls", "secure", "classic")
 
@@ -87,6 +89,27 @@ def check_top(root: Path, idx: dict) -> int:
     return errors
 
 
+def check_countries(root: Path, idx: dict) -> int:
+    errors = 0
+    countries = idx.get("countries", {})
+    rp = root / "resilient" / "proxies.json"
+    of = {row_key(r): r.get("country") for r in json.loads(rp.read_text())} if rp.exists() else {}
+    for cc, meta in countries.items():
+        p = root / "countries" / f"{cc}.txt"
+        lines = p.read_text().splitlines() if p.exists() else []
+        if not lines or len(lines) != meta["count"]:
+            errors += fail(f"countries/{cc}.txt missing or count mismatch")
+        parsed = [parse_link(x) for x in lines]
+        wrong = [x for x, y in zip(lines, parsed) if y is None or of.get(y.key) != cc]
+        if wrong:
+            errors += fail(f"countries/{cc}.txt: {len(wrong)} lines are not resilient servers in {cc}, e.g. {wrong[0][:80]}")
+    d = root / "countries"
+    extra = {f.name for f in d.iterdir()} - {f"{cc}.txt" for cc in countries} if d.exists() else set()
+    if extra:
+        errors += fail(f"countries: unadvertised files {sorted(extra)}")
+    return errors
+
+
 def main(root: Path) -> int:
     errors = 0
     idx = json.loads((root / "index.json").read_text())
@@ -104,6 +127,8 @@ def main(root: Path) -> int:
                 bad = [x for x, y in zip(lines, parsed) if y is None]
                 if bad:
                     errors += fail(f"{name}/{fname}: {len(bad)} unparsable lines, e.g. {bad[0][:80]}")
+                if len(lines) != meta["count"]:
+                    errors += fail(f"{name}/{fname} has {len(lines)} lines, index says {meta['count']}")
                 keys[fname] = [y.key for y in parsed if y]
             else:
                 rows = json.loads(p.read_text())
@@ -124,10 +149,10 @@ def main(root: Path) -> int:
             errors += fail(f"{name}: unadvertised files {sorted(extra)}")
     errors += check_top(root, idx)
 
-    for cc, meta in idx.get("countries", {}).items():
-        p = root / "countries" / f"{cc}.txt"
-        if not p.exists() or len(p.read_text().splitlines()) != meta["count"]:
-            errors += fail(f"countries/{cc}.txt missing or count mismatch")
+    for name in OUTPUT_DIRS:
+        if name not in idx["tiers"] and name != "countries" and (root / name).exists():
+            errors += fail(f"{name}/ exists but index.json does not advertise it")
+    errors += check_countries(root, idx)
     print("outputs valid" if not errors else f"{errors} problem(s)")
     return 1 if errors else 0
 
