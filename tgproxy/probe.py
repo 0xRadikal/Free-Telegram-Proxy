@@ -14,7 +14,7 @@ Proof levels (monotonic):
 Protocol ground truth:
   core.telegram.org/mtproto/mtproto-transports  (obfuscation, padded intermediate)
   tdlib  td/mtproto/TcpTransport.cpp            (init header, TLS record framing)
-  tdlib  td/mtproto/TlsInit.cpp                 (hello padding to 517, HMAC check)
+  tdlib  td/mtproto/TlsInit.cpp                 (ClientHello, HMAC check)
   alexbers/mtprotoproxy                          (server side, used in tests)
 """
 from __future__ import annotations
@@ -23,10 +23,12 @@ import asyncio
 import hashlib
 import hmac
 import os
+import random
 import struct
 import time
 from dataclasses import dataclass, field
 
+from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 from .secret import Secret
@@ -63,35 +65,69 @@ def build_obfuscated_header(key16: bytes, padded: bool, dc: int, rnd=os.urandom)
     return bytes(h[:56]) + encrypted[56:64], enc, dec
 
 
+def _grease(rnd) -> list[bytes]:
+    """Seven GREASE values (RFC 8701), neighbours different - TlsInit.cpp Grease::init."""
+    g = [(b & 0xF0) + 0x0A for b in rnd(7)]
+    for i in range(1, 7, 2):
+        if g[i] == g[i - 1]:
+            g[i] ^= 0x10
+    return [bytes((v, v)) for v in g]
+
+
+def _x25519_key(rnd) -> bytes:
+    return X25519PrivateKey.from_private_bytes(rnd(32)).public_key().public_bytes_raw()
+
+
+def _ml_kem_768_key(rnd) -> bytes:
+    """Random but well formed: 768 coefficients mod 3329 in 12 bits each, then 32 bytes."""
+    c = [v % 3329 for v in struct.unpack("<768I", rnd(3072))]
+    packed = bytearray()
+    for a, b in zip(c[::2], c[1::2]):
+        packed += bytes((a & 255, a >> 8 | (b & 15) << 4, b >> 4))
+    return bytes(packed) + rnd(32)
+
+
 def build_client_hello(key16: bytes, domain: bytes, unix_time: int | None = None, rnd=os.urandom):
     """FakeTLS ClientHello; random field = HMAC(secret, hello) ^ timestamp.
 
-    Padded to a 517-byte record exactly like TlsInit.cpp (servers reject < 512).
+    The hello of TDLib since 2026-08-15 (TlsInit.cpp, non-Darwin): the shape of
+    today's Chrome, about 1.7 KB with its ML-KEM-768 key share, extensions in
+    random order. It must stay the client's own: a server that wants the
+    current hello refuses an older one, and we would call it dead.
+    tests/test_client_hello.py compares it with the installed TDLib.
     """
     def ext(t: int, data: bytes) -> bytes:
         return struct.pack(">HH", t, len(data)) + data
 
-    exts = b"".join([
-        ext(0x0000, struct.pack(">HBH", len(domain) + 3, 0, len(domain)) + domain),
-        ext(0x0017, b""),
-        ext(0xFF01, b"\x00"),
-        ext(0x000A, bytes.fromhex("0006001d00170018")),
-        ext(0x000B, b"\x01\x00"),
-        ext(0x0010, bytes.fromhex("000c02683208687474702f312e31")),
-        ext(0x000D, bytes.fromhex("000804030804040108070805")),
-        ext(0x0033, struct.pack(">HHH", 36, 0x001D, 32) + rnd(32)),
-        ext(0x002D, b"\x01\x01"),
-        ext(0x002B, bytes.fromhex("0403040303")),
-    ])
-    ciphers = bytes.fromhex("130113021303c02bc02fc02cc030cca9cca8")
+    g = _grease(rnd)
+    ech_payload = rnd(144 + 32 * (rnd(1)[0] % 4))
+    exts = [
+        ext(0x0000, struct.pack(">HBH", len(domain) + 3, 0, len(domain)) + domain),          # SNI
+        ext(0x0005, bytes.fromhex("0100000000")),                                           # status_request
+        ext(0x000A, b"\x00\x0a" + g[4] + bytes.fromhex("11ec001d00170018")),                # groups
+        ext(0x000B, b"\x01\x00"),                                                           # point formats
+        ext(0x000D, bytes.fromhex("001609040905090604030804040105030805050108060601")),   # signatures
+        ext(0x0010, bytes.fromhex("000c02683208687474702f312e31")),                         # ALPN h2, http/1.1
+        ext(0x0012, b""),                                                                   # SCT
+        ext(0x0017, b""),                                                                   # extended master secret
+        ext(0x001B, bytes.fromhex("020002")),                                               # certificate compression
+        ext(0x0023, b""),                                                                   # session ticket
+        ext(0x002B, b"\x06" + g[6] + bytes.fromhex("03040303")),                            # versions
+        ext(0x002D, b"\x01\x01"),                                                           # PSK modes
+        ext(0x0033, b"\x04\xed" + g[4] + b"\x00\x01\x00"                                    # key shares
+            + bytes.fromhex("11ec04c0") + _ml_kem_768_key(rnd) + _x25519_key(rnd)
+            + bytes.fromhex("001d0020") + _x25519_key(rnd)),
+        ext(0x44CD, bytes.fromhex("0003026832")),                                           # ALPS
+        ext(0xFE0D, bytes.fromhex("0000010001") + rnd(1) + b"\x00\x20" + _x25519_key(rnd)    # ECH GREASE
+            + struct.pack(">H", len(ech_payload)) + ech_payload),
+        ext(0xFF01, b"\x00"),                                                               # renegotiation
+    ]
+    random.Random(rnd(16)).shuffle(exts)
+    body = g[2] + b"\x00\x00" + b"".join(exts) + g[3] + b"\x00\x01\x00"
+    ciphers = g[0] + bytes.fromhex("130113021303c02bc02fc02cc030cca9cca8c013c014009c009d002f0035")
     head = b"\x03\x03" + b"\0" * 32 + b"\x20" + rnd(32) + struct.pack(">H", len(ciphers)) + ciphers + b"\x01\x00"
-    # offset of the extensions block inside the full record:
-    # 5 (record hdr) + 4 (handshake hdr) + len(head) + 2 (ext len)
-    pad = 513 - (5 + 4 + len(head) + 2 + len(exts))
-    if pad > 0:  # TlsInit.cpp: padding ext so that total size reaches 517
-        exts += ext(0x0015, b"\0" * pad)
-    body = head + struct.pack(">H", len(exts)) + exts
-    hs = b"\x01" + len(body).to_bytes(3, "big") + body
+    hs = head + struct.pack(">H", len(body)) + body
+    hs = b"\x01" + len(hs).to_bytes(3, "big") + hs
     rec = b"\x16\x03\x01" + struct.pack(">H", len(hs)) + hs
     digest = bytearray(hmac.new(key16, rec, hashlib.sha256).digest())
     ts = struct.pack("<I", (int(time.time()) if unix_time is None else unix_time) & 0xFFFFFFFF)
