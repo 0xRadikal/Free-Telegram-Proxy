@@ -12,6 +12,10 @@ from .sources import Source
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) Free-Telegram-Proxy (+https://github.com/0xRadikal/Free-Telegram-Proxy)"
 MAX_BYTES = 8 * 1024 * 1024
+# 4xx answers that mean "not now", not "dead URL". On 2026-12-20 GitHub answered
+# 429 to 14 of our 16 GitHub sources; one try each published 315 links over 1,397.
+TRANSIENT_4XX = {408, 425, 429}
+MAX_WAIT = 20.0  # seconds between two tries, whatever Retry-After asks for
 
 
 @dataclass
@@ -51,18 +55,26 @@ async def read_capped(stream: aiohttp.StreamReader, cap: int) -> bytes | None:
             return None
 
 
-async def _get(session: aiohttp.ClientSession, src: Source, retries: int = 3) -> SourceReport:
+def _wait(attempt: int, backoff: float, retry_after: str | None) -> float:
+    """1.5, 3, 6, 12 s - or what the server asks for, up to MAX_WAIT."""
+    asked = float(retry_after) if retry_after and retry_after.isdigit() else 0.0
+    return min(max(backoff * 2 ** (attempt - 1), asked), MAX_WAIT)
+
+
+async def _get(session: aiohttp.ClientSession, src: Source, retries: int = 5, backoff: float = 1.5) -> SourceReport:
     rep = SourceReport(src.id, src.url, src.kind)
     t0 = time.monotonic()
     for attempt in range(1, retries + 1):
         rep.attempts = attempt
+        retry_after = None
         try:
             async with session.get(src.url, timeout=aiohttp.ClientTimeout(total=30)) as r:
                 rep.http = r.status
-                if 400 <= r.status < 500:  # dead URL: report, do not hammer
+                if 400 <= r.status < 500 and r.status not in TRANSIENT_4XX:  # dead URL: report, do not hammer
                     rep.error = f"HTTP {r.status}"
                     break
                 if r.status != 200:
+                    retry_after = r.headers.get("Retry-After")
                     raise aiohttp.ClientResponseError(r.request_info, (), status=r.status)
                 raw = await read_capped(r.content, MAX_BYTES)
                 if raw is None:
@@ -80,8 +92,9 @@ async def _get(session: aiohttp.ClientSession, src: Source, retries: int = 3) ->
                 rep.error = None
                 break
         except (aiohttp.ClientError, asyncio.TimeoutError) as e:
-            rep.error = type(e).__name__
-            await asyncio.sleep(1.5 * attempt)
+            rep.error = f"HTTP {e.status}" if isinstance(e, aiohttp.ClientResponseError) else type(e).__name__
+            if attempt < retries:
+                await asyncio.sleep(_wait(attempt, backoff, retry_after))
     rep.ms = round((time.monotonic() - t0) * 1000)
     return rep
 

@@ -8,15 +8,15 @@ Invariants (enforced here, tested in tests/test_publish.py):
 """
 from __future__ import annotations
 
-import ipaddress
 import json
 import shutil
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .netinfo import flag
-from .pipeline import Record, RunResult
+from .netinfo import flag, network_prefix
+from .pipeline import REMEMBER_FOR, Record, RunResult
+from .sources import MEMORY
 
 REPO = "0xRadikal/Free-Telegram-Proxy"
 RAW = f"https://raw.githubusercontent.com/{REPO}/main"
@@ -265,7 +265,11 @@ def write_outputs(res: RunResult, out: Path, runner: dict, state_dump: dict | No
         "top50": f"{RAW}/top50.txt" if top else None,
         "mirror_prefix": CDN,
         "criteria": {
-            "verified": f"relayed a real MTProto request to Telegram DC and got our nonce back, in all {len(res.per_round_ok)} rounds",
+            "verified": (f"relayed a real MTProto request to Telegram DC and got our nonce back, in all {len(res.per_round_ok)} rounds; "
+                         f"the addresses of a hostname are spread over the rounds and every one must pass; "
+                         f"a proxy known to work gets one second try per round"),
+            "memory": (f"links whose `sources` is [\"{MEMORY}\"] worked in the last {REMEMBER_FOR // 86400} days but no source "
+                       f"lists them now; they had to pass the same test in this run"),
             "fast": f"fastest {int(FAST_FRACTION*100)}% of resilient by median round-trip through the proxy, measured from the runner",
             "stable": f"verified and passed >= {int(STABLE_UPTIME*100)}% of the last checks (min {STABLE_MIN_CHECKS})",
             "resilient": "verified, at most one link per server IP (the link with the longest check history is kept, ties broken by server/port/secret); sorted by RTT",
@@ -300,9 +304,11 @@ def _funnel(res: RunResult, t) -> dict:
     ver = t["verified"]
     return {
         "links_collected": len(recs),
+        "links_remembered": sum(1 for r in recs if MEMORY in r.proxy.sources),  # part of links_collected
         "dns_ok": sum(1 for r in recs if r.ip),
         "unique_targets_probed": res.targets,  # distinct (ip, port, secret) actually dialled
-        "unique_servers_probed": len({(t[0], t[1]) for r in recs for t in (r.targets or ([r.target] if r.target else []))}),
+        "unique_servers_probed": len({(t[0], t[1]) for r in recs
+                                      for t in (r.dialled or r.targets or ([r.target] if r.target else []))}),
         "tcp_ok": sum(1 for r in recs if r.level in ("tcp", "tls", "dc")),
         "dc_ok_any_round": sum(1 for r in recs if r.passed_any),
         "verified_links": len(ver),
@@ -330,8 +336,7 @@ def network_of(r: Record) -> str:
         return f"AS{r.asn}"
     if not r.ip:
         return "unknown"
-    plen = 48 if ":" in r.ip else 24
-    return str(ipaddress.ip_network(f"{r.ip}/{plen}", strict=False))
+    return network_prefix(r.ip)
 
 
 def _top_network_share(ver: list[Record]) -> dict | None:
@@ -353,10 +358,11 @@ def _source_health(rep, records) -> dict:
     "covered by others" — testing only `rep.id not in sources` (the first
     version) wrongly treated shared records as exclusive and inflated the
     number roughly 70x for big sources (measured: 147 reported vs 2 real).
+    Remembered links do not count as "others": the memory finds nothing by itself.
     """
     mine = [r for r in records if rep.id in r.proxy.sources]
     ver = [r for r in mine if r.verified]
-    others = {(r.ip, r.proxy.port) for r in records if r.verified and (r.proxy.sources - {rep.id})}
+    others = {(r.ip, r.proxy.port) for r in records if r.verified and (r.proxy.sources - {rep.id, MEMORY})}
     excl = {(r.ip, r.proxy.port) for r in ver} - others
     d = rep.public()
     d.update({"verified": len(ver), "exclusive_verified_servers": len(excl)})

@@ -2,6 +2,8 @@
 may be handed works (offline; fake prober, no sockets)."""
 import asyncio
 
+import pytest
+
 from tgproxy.links import Proxy
 from tgproxy.pipeline import Config, Record, probe_records, select_addresses
 from tgproxy.probe import ProbeResult
@@ -9,7 +11,7 @@ from tgproxy.secret import Secret
 from tgproxy.state import proxy_id
 
 S = Secret.from_link("00" * 16)
-CFG = Config(rounds=3, gap=0)
+CFG = Config(rounds=3, gap=0, retry_gap=0, net_rate=1000)
 
 
 def rec(server, addrs):
@@ -56,22 +58,31 @@ def test_all_addresses_ok_is_verified_and_rtt_is_worst():
     assert r.verified and r.rtt == 90
 
 
-def test_one_dead_address_rejects_the_link():
-    # this is the case measured on 14 real hostnames: first address works
-    r = rec("a", ["1.1.1.1", "8.8.8.8"])
-    prober, calls = fake(bad={"8.8.8.8"})
-    run([r], prober)
-    assert not r.verified and not r.passed_any
-    assert r.rounds[0].error == "multi-ip:some-addresses-fail"
-    assert r.fail_reason == "multi-ip:some-addresses-fail"
-    assert len(r.rounds) == 1 and len(calls) == 2  # not dialled again after failing
+@pytest.mark.parametrize("n", [2, 3, 5, 8])
+def test_one_dead_address_rejects_the_link(n):
+    # this is the case measured on 14 real hostnames: only one address is dead.
+    # Whatever round meets it, the link is out and the reason names the cause.
+    addrs = [f"9.{i}.1.1" for i in range(n)]
+    for dead in addrs:
+        r = rec("a", addrs)
+        prober, calls = fake(bad={dead})
+        run([r], prober)
+        assert not r.verified and dead in calls
+        assert calls.count(dead) <= 2                      # one second try at most
+        # met first and alone in its round, nothing else had passed yet
+        assert r.fail_reason == ("multi-ip:some-addresses-fail" if len(set(calls)) > 1 else "timeout")
 
 
-def test_flaky_address_in_round_two():
-    r = rec("a", ["1.1.1.1", "8.8.8.8"])
-    prober, _ = fake(flaky={"8.8.8.8": 2})
+def test_flaky_means_the_same_address_passed_before():
+    r = rec("a", ["1.1.1.1"])
+    calls = []
+
+    async def prober(ip, port, secret, **_):
+        calls.append(ip)
+        return ProbeResult("dc", None, 5, 40) if len(calls) == 1 else ProbeResult("tcp", "timeout@tcp", 5, None)
     run([r], prober)
     assert not r.verified and r.passed_any and r.fail_reason == "flaky"
+    assert len(calls) == 3                                  # round 1, round 2 and its second try
 
 
 def test_shared_target_is_dialled_once_per_round():
@@ -82,8 +93,8 @@ def test_shared_target_is_dialled_once_per_round():
     per_round, n = run([a, b, c], prober)
     assert n == 2
     assert a.verified and b.verified and not c.verified
-    # round 1: both addresses; rounds 2-3: only 1.1.1.1 (8.8.8.8 only needed by c)
-    assert calls.count("1.1.1.1") == 3 and calls.count("8.8.8.8") == 1
+    # 1.1.1.1 once per round for a and b (c shares it); 8.8.8.8 only for c, until it fails
+    assert calls.count("1.1.1.1") == 3 and calls.count("8.8.8.8") <= 2
     assert per_round == [1, 1, 1]
 
 

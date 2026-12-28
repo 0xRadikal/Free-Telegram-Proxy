@@ -40,6 +40,7 @@ Nothing listens for incoming connections. The hosts contacted:
 |---|---|
 | `raw.githubusercontent.com` | proxy sources hosted on GitHub |
 | `t.me` | public Telegram channel pages used as sources (`t.me/s/…`) |
+| `dns.google` | second opinion over HTTPS for proxy hostnames whose lookup failed or gave a non-public address |
 | `download.db-ip.com` | monthly DB-IP Lite country/ASN database (CC BY 4.0) |
 | `www.cloudflare.com` | `/cdn-cgi/trace`, to record the runner's country and data centre (never its IP) |
 | `purge.jsdelivr.net` | clears the jsDelivr cache of the published files after each update |

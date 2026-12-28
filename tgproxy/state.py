@@ -9,8 +9,9 @@ Each run appends one bit per proxy (passed / failed). From that we derive
 This is what lets the `stable/` tier exist: "has worked for most of the last
 day" is a far stronger promise than "worked once, a minute ago".
 
-The file is bounded: history is capped at HISTORY runs, and proxies not seen
-for FORGET_AFTER seconds are dropped, so state.json cannot grow without limit.
+The file is bounded: history is capped at HISTORY runs, proxies not seen for
+FORGET_AFTER seconds are dropped, and at most MAX_TRACKED proxies are kept, so
+state.json cannot grow past its size budget.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from pathlib import Path
 
 HISTORY = 96            # ≈ 1 day at a 15-minute cadence
 FORGET_AFTER = 7 * 86400
+MAX_TRACKED = 8000      # ~195 B each: 1.5 MiB, below the 80 % warning of tools/check_size.py
 VERSION = 1
 
 
@@ -41,7 +43,8 @@ def _valid_proxy(e) -> bool:
 
 def _valid_source(e) -> bool:
     return (isinstance(e, dict) and isinstance(e.get("found"), list) and isinstance(e.get("working"), list)
-            and all(_int(x) for x in e["found"] + e["working"]))
+            and all(_int(x) for x in e["found"] + e["working"])
+            and (e.get("last") is None or _int(e.get("last"))))
 
 
 class State:
@@ -55,6 +58,8 @@ class State:
         self.proxies: dict[str, dict] = {k: v for k, v in proxies.items() if _valid_proxy(v)}
         self.sources: dict[str, dict] = {k: v for k, v in sources.items() if _valid_source(v)}
         self.runs: int = d["runs"] if _int(d.get("runs")) and d["runs"] >= 0 else 0
+        self.last_run: int | None = (d["last_run"] if _int(d.get("last_run"))
+                                     else max((e["last_seen"] for e in self.proxies.values()), default=None))
 
     @classmethod
     def load(cls, path: Path) -> "State":
@@ -87,11 +92,28 @@ class State:
     def finish_run(self, now: int | None = None) -> None:
         now = now or int(time.time())
         self.runs += 1
+        self.last_run = now
         stale = [k for k, v in self.proxies.items() if now - v.get("last_seen", now) > FORGET_AFTER]
         for k in stale:
             del self.proxies[k]
+        self.sources = {k: v for k, v in self.sources.items() if now - (v.get("last") or now) <= FORGET_AFTER}
+        # Over the cap: the ones that have been silent for the longest go first.
+        extra = len(self.proxies) - MAX_TRACKED
+        if extra > 0:
+            for k in sorted(self.proxies, key=lambda k: (self.proxies[k]["last_ok"] or 0, k))[:extra]:
+                del self.proxies[k]
 
     # ------------------------------------------------------------ queries
+    def worked_within(self, pid: str, seconds: int) -> bool:
+        """Did it pass in the last `seconds` before the previous run?
+
+        Counted from the previous run, not from now, so that an outage of our
+        own (69 h without a trigger on 2026-10-16) does not make every proxy
+        look old.
+        """
+        last_ok = (self.proxies.get(pid) or {}).get("last_ok")
+        return last_ok is not None and (self.last_run or last_ok) - last_ok <= seconds
+
     def stats(self, pid: str) -> dict:
         e = self.proxies.get(pid)
         if not e or not e["h"]:
@@ -106,7 +128,8 @@ class State:
         }
 
     def dump(self) -> dict:
-        return {"version": VERSION, "runs": self.runs, "proxies": self.proxies, "sources": self.sources}
+        d = {"version": VERSION, "runs": self.runs, "proxies": self.proxies, "sources": self.sources}
+        return d if self.last_run is None else {**d, "last_run": self.last_run}
 
     def save(self, path: Path) -> None:
         path.write_text(json.dumps(self.dump(), separators=(",", ":"), sort_keys=True))

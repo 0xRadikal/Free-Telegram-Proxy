@@ -25,6 +25,10 @@ class Source:
     kind: str = "github"
 
 
+# Pseudo source of a link that no source lists right now, tested again because it
+# worked recently (tgproxy/pipeline.py). Never fetched, never in health.json `sources`.
+MEMORY = "memory"
+
 GH = "https://raw.githubusercontent.com/"
 TG = "https://t.me/s/"
 

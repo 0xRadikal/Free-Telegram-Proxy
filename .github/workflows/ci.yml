@@ -79,9 +79,10 @@ jobs:
       - name: Run pipeline (2 short rounds, no GeoIP)
         run: |
           mkdir -p /tmp/out
-          # Production retains history. Starting empty hid state.json growth
-          # and omitted the stable tier from the size check.
-          cp state.json /tmp/out/state.json
+          # Production starts from the last release: its history (starting empty
+          # hid state.json growth and the stable tier from the size check) and
+          # its links, which the memory of working proxies draws from.
+          cp -r state.json index.json all /tmp/out/
           python -m tgproxy --out /tmp/out --rounds 2 --gap 5
       - run: python tools/validate_outputs.py /tmp/out
       - run: python tools/check_size.py /tmp/out --report "$RUNNER_TEMP/output-size.json"
