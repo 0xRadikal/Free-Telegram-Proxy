@@ -25,10 +25,12 @@ def live_block(index: dict, lang: str = "en") -> str:
     top = f.get("top_ip_share") or {}
     net = f.get("top_network_share") or {}
     n = lambda k: t.get(k, {}).get("count", 0)  # noqa: E731
+    mem = f.get("links_remembered")
     if lang == "fa":
         rows = [
             "| مرحله | تعداد |", "|---|---:|",
-            f"| لینک جمع‌آوری‌شده از همهٔ منابع | {f['links_collected']:,} |",
+            f"| لینک در این دور (همهٔ منابع، بدون تکرار) | {f['links_collected']:,} |",
+            *([f"| … از این تعداد به‌یادمانده: در ۲ روز اخیر کار کرده، ولی الان در هیچ منبعی نیست | {mem:,} |"] if mem else []),
             f"| سرور یکتا (IP:پورت) که تست شد | {f['unique_servers_probed']:,} |",
             f"| **تأییدشده در همهٔ {index.get('rounds', 3)} دور** (لینک) | **{f['verified_links']:,}** |",
             f"| همان‌ها، بر حسب **سرور واقعی** | **{f['verified_servers']:,}** ({f['verified_ips']:,} IP) |",
@@ -45,7 +47,8 @@ def live_block(index: dict, lang: str = "en") -> str:
     elif lang == "ru":
         rows = [
             "| Этап | Количество |", "|---|---:|",
-            f"| ссылок собрано из всех источников | {f['links_collected']:,} |",
+            f"| ссылок в этом запуске (все источники, без дубликатов) | {f['links_collected']:,} |",
+            *([f"| … из них из памяти: работали в последние 2 дня, но сейчас их нет ни в одном источнике | {mem:,} |"] if mem else []),
             f"| уникальных серверов (IP:порт) проверено | {f['unique_servers_probed']:,} |",
             f"| **прошли проверку во всех {index.get('rounds', 3)} раундах** (ссылки) | **{f['verified_links']:,}** |",
             f"| то же, в **реальных серверах** | **{f['verified_servers']:,}** ({f['verified_ips']:,} IP) |",
@@ -62,7 +65,8 @@ def live_block(index: dict, lang: str = "en") -> str:
     else:
         rows = [
             "| Stage | Count |", "|---|---:|",
-            f"| links collected from all sources | {f['links_collected']:,} |",
+            f"| links in this run (all sources, deduplicated) | {f['links_collected']:,} |",
+            *([f"| … of them remembered: worked in the last 2 days, but no source lists them now | {mem:,} |"] if mem else []),
             f"| unique servers (IP:port) probed | {f['unique_servers_probed']:,} |",
             f"| **verified in all {index.get('rounds', 3)} rounds** (links) | **{f['verified_links']:,}** |",
             f"| the same, counted as **real servers** | **{f['verified_servers']:,}** ({f['verified_ips']:,} IPs) |",

@@ -551,3 +551,16 @@ def test_mirror_is_pinned_to_the_current_commit_when_raw_fails():
     assert "credentials" not in body and "Authorization" not in body
     refresh = js[js.index("async function refresh"):]
     assert refresh.index("STATE.pin=null") < refresh.index("getJSON('index.json')")
+
+
+# --------------------------------------------------------------------------- statements that went stale
+
+def test_bot_section_describes_the_feature_that_exists():
+    """The bot has served these lists since November; both pages still said "not launched yet"."""
+    for rel, live, stale in (("", "Free Proxy", ("In development", "has not launched", "is planned", "CONCEPT")),
+                             ("fa/", "پروکسی رایگان", ("در حال توسعه", "راه‌اندازی نشده", "قابلیت آینده", "قرار است"))):
+        src = _src(rel)
+        section = src[src.index('id="telegram-bot"'):]
+        section = section[:section.index("</section>")]
+        assert live in section, rel
+        assert not [w for w in stale if w in section], rel

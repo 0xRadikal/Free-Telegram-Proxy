@@ -37,6 +37,36 @@ def test_russian_block():
     assert "всех 3 раундах" in out and "DE" in out and "75.0%" in out
 
 
+def test_remembered_links_are_shown_apart_in_every_language():
+    idx = {**IDX, "funnel": {**IDX["funnel"], "links_remembered": 1234}}
+    for lang, word in (("en", "remembered"), ("fa", "به‌یادمانده"), ("ru", "из памяти")):
+        with_, without = render(f"{BEGIN}{END}", idx, lang), render(f"{BEGIN}{END}", IDX, lang)
+        assert word in with_ and "1,234" in with_ and word not in without, lang
+
+
+def test_source_count_and_credits_match_the_registry():
+    """The prose said "24 sources" and thanked a repository that had been gone for weeks."""
+    import re
+    from pathlib import Path
+    from tgproxy.sources import SOURCES
+    gh = [s for s in SOURCES if s.kind == "github"]
+    tg = [s for s in SOURCES if s.kind == "telegram"]
+    west = str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")
+    root = Path(__file__).resolve().parent.parent / "templates"
+    for name, head in (("README.md", "1. **Fetch**"), ("README_FA.md", "1. **دانلود**"), ("README_RU.md", "1. **Загрузка**")):
+        s = (root / name).read_text(encoding="utf-8")
+        at = s.index(head) + len(head)
+        step = s[at:s.index("\n2. ", at)].translate(west)
+        assert [int(n) for n in re.findall(r"\d+", step.replace("404", ""))] == [len(SOURCES), len(gh), len(tg)], name
+        credits = s[s.index("## 🙌"):s.index("## 📜")]
+        for x in SOURCES:
+            who = x.url.split("/")[3] if x.kind == "github" else x.url.rsplit("/", 1)[1]
+            assert who in credits, (name, who)
+        assert str(len(SOURCES)) in credits.translate(west), name
+        for gone in ("tgproxypink", "whitegramseo", "Myporoxy"):
+            assert gone not in credits, (name, gone)
+
+
 def test_write_readmes_writes_every_language(tmp_path):
     from pathlib import Path
     from tgproxy.readme import LANGS, write_readmes
