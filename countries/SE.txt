@@ -1,9 +1,10 @@
-tg://proxy?server=5.178.109.194&port=30525&secret=dd2f92dff68b1c2c6bcf50268137165166
-tg://proxy?server=89.22.238.176&port=443&secret=dd5b0c39b910b34d85004e39e29d7399b7
-tg://proxy?server=mt-sw.alex-photo-notes.pl&port=443&secret=eeee677bf5d2356b3744e1208cc35d70887777772e676f6f676c652e636f6d
+tg://proxy?server=13.62.47.226&port=8444&secret=ee208d6dff2ff650b5ec6b35db23ff8a736164646f6e732e6d6f7a696c6c612e6f7267
 tg://proxy?server=16.170.221.209&port=22&secret=ee1ff64c1af2531c83f8a953d737910b3e6b68616d656e65692e6972
+tg://proxy?server=sw-stock-aws.matialz.bond&port=443&secret=ee94f79b43f00fa4e179173ae109affb397777772e676f6f676c652e636f6d
 tg://proxy?server=89.127.201.206&port=443&secret=ee02ad2cb059cc54486e3499efc3170e2c7777772e617669746f2e7275
 tg://proxy?server=51.21.149.196&port=443&secret=e8da6fda391b335dff2083634c9e7db5
+tg://proxy?server=mt-sw.alex-photo-notes.pl&port=443&secret=ee7e6b2fd41ef1ea857afe29d6b303c5f17777772e676f6f676c652e636f6d
+tg://proxy?server=rkn.ooguy.com&port=8443&secret=ee9d2c763d0031146a26d8f2eb01844a7366622e6662696e666f2e7275
 tg://proxy?server=31.76.81.29&port=8443&secret=eef2697ae957a606f9c71634cc538216797777772e636c6f7564666c6172652e636f6d
 tg://proxy?server=144.31.235.196&port=443&secret=ebc827d6fc89b9506f04abbccc4a027e
 tg://proxy?server=132.243.231.76&port=443&secret=ee6b74041f24ff73dc4305cef153aad92a6170702d6c696e6b732e7275

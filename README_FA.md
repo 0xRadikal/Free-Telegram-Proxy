@@ -322,45 +322,45 @@ workflow بعد از هر انتشار، کش پرکاربردترین فایل�
 این بخش عکس نیست. ربات در هر اجرا آن را از همان `index.json` که لیست‌ها را توصیف می‌کند می‌سازد، پس نمی‌تواند با آن‌ها ناهماهنگ شود:
 
 <!-- LIVE:BEGIN -->
-**آخرین به‌روزرسانی:** `2026-12-28T22:09:13Z` · محل تست: `US` (`ORD`)
+**آخرین به‌روزرسانی:** `2027-01-02T17:53:32Z` · محل تست: `US` (`LAX`)
 
 | مرحله | تعداد |
 |---|---:|
-| لینک در این دور (همهٔ منابع، بدون تکرار) | 6,475 |
-| … از این تعداد به‌یادمانده: در ۲ روز اخیر کار کرده، ولی الان در هیچ منبعی نیست | 31 |
-| سرور یکتا (IP:پورت) که تست شد | 4,284 |
-| **تأییدشده در همهٔ 3 دور** (لینک) | **2,765** |
-| همان‌ها، بر حسب **سرور واقعی** | **1,052** (937 IP) |
-| سهم پرتکرارترین IP از لینک‌های تأییدشده | 145 (5.2%) |
-| سهم بزرگ‌ترین شبکه (`AS24940`) از لینک‌های تأییدشده | 703 (25.4%) |
+| لینک در این دور (همهٔ منابع، بدون تکرار) | 6,694 |
+| … از این تعداد به‌یادمانده: در ۲ روز اخیر کار کرده، ولی الان در هیچ منبعی نیست | 331 |
+| سرور یکتا (IP:پورت) که تست شد | 4,504 |
+| **تأییدشده در همهٔ 3 دور** (لینک) | **3,004** |
+| همان‌ها، بر حسب **سرور واقعی** | **1,450** (1,255 IP) |
+| سهم پرتکرارترین IP از لینک‌های تأییدشده | 212 (7.1%) |
+| سهم بزرگ‌ترین شبکه (`AS215133`) از لینک‌های تأییدشده | 964 (32.1%) |
 
-`resilient` 937 · `fast` 238 · `stable` 765 · `verified` 2765 · `faketls` 244 · `secure` 203 · `classic` 517 · `all` 6475
+`resilient` 1255 · `fast` 322 · `stable` 1123 · `verified` 3004 · `faketls` 421 · `secure` 175 · `classic` 692 · `all` 6694
 
-[🇮🇷 IR 448](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IR.txt) [🇩🇪 DE 161](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/DE.txt) [🇳🇱 NL 90](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/NL.txt) [🇫🇮 FI 74](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FI.txt) [🇺🇸 US 27](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/US.txt) [🇵🇱 PL 26](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/PL.txt) [🇭🇰 HK 22](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/HK.txt) [🇷🇺 RU 15](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RU.txt) [🇫🇷 FR 11](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FR.txt) [🇬🇧 GB 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/GB.txt) [🇷🇴 RO 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RO.txt) [🇸🇪 SE 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SE.txt)
+[🇮🇷 IR 552](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IR.txt) [🇳🇱 NL 168](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/NL.txt) [🇩🇪 DE 114](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/DE.txt) [🇮🇩 ID 110](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/ID.txt) [🇵🇱 PL 97](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/PL.txt) [🇫🇮 FI 46](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FI.txt) [🇺🇸 US 37](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/US.txt) [🇬🇧 GB 28](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/GB.txt) [🇷🇺 RU 26](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RU.txt) [🇭🇰 HK 19](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/HK.txt) [🇫🇷 FR 11](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FR.txt) [🇸🇪 SE 10](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SE.txt)
 <!-- LIVE:END -->
 
-**دو ردیف مهم «لینک‌های تأییدشده» و «سرورهای واقعی» است.** در اجرای `2026-10-28T15:54:58Z` (تست از 🇺🇸 آمریکا، colo کلادفلر `ORD`)، **۱٬۹۱۹** لینک تأییدشده فقط به **۴۰۹** سرور روی **۳۶۶** IP می‌رسیدند — و یک IP به‌تنهایی **۱٬۰۳۳** تا از آن‌ها را داشت (**۵۳٫۸٪**). شمردن لینک به‌تنهایی تعداد IPهای متمایز سرور را **۵٫۲ برابر** بیشتر نشان می‌داد. همین فاصله کل دلیل وجود `resilient/` (از هر IP یک لینک) و سقف شبکه در Top 100 است.
+**دو ردیف مهم «لینک‌های تأییدشده» و «سرورهای واقعی» است.** در اجرای `2026-12-28T22:09:13Z` (تست از 🇺🇸 آمریکا، colo کلادفلر `ORD`)، **۲٬۷۶۵** لینک تأییدشده فقط به **۱٬۰۵۲** سرور روی **۹۳۷** IP می‌رسیدند — و یک IP به‌تنهایی **۱۴۵** تا از آن‌ها را داشت (**۵٫۲٪**). شمردن لینک به‌تنهایی تعداد IPهای متمایز سرور را **۳٫۰ برابر** بیشتر نشان می‌داد. همین فاصله کل دلیل وجود `resilient/` (از هر IP یک لینک) و سقف شبکه در Top 100 است.
 
 <details>
 <summary><b>📉 همان اجرا، مرحله به مرحله</b></summary>
 
 | مرحله | لینک | سهم از کل |
 |:--|--:|--:|
-| جمع‌شده از ۲۴ منبع، بدون تکرار | ۳٬۴۶۵ | ۱۰۰٪ |
-| دامنه resolve شد | ۳٬۱۸۴ | ۹۱٫۹٪ |
-| اتصال TCP قبول شد | ۲٬۲۶۱ | ۶۵٫۳٪ |
-| **دست‌کم یک بار** به دیتاسنتر تلگرام رسید | ۱٬۹۳۸ | ۵۵٫۹٪ |
-| در **هر ۳** دور رسید ← `verified/` | **۱٬۹۱۹** | **۵۵٫۴٪** |
-| … به‌عنوان سرور متمایز (IP:پورت) | ۴۰۹ | — |
-| … به‌عنوان IP متمایز ← `resilient/` | **۳۶۶** | — |
+| ۲۶ منبع و حافظهٔ لینک‌های سالم، بدون تکرار | ۶٬۴۷۵ | ۱۰۰٪ |
+| دامنه resolve شد | ۵٬۸۷۶ | ۹۰٫۷٪ |
+| اتصال TCP قبول شد | ۳٬۸۵۰ | ۵۹٫۵٪ |
+| **دست‌کم یک بار** به دیتاسنتر تلگرام رسید | ۲٬۸۳۶ | ۴۳٫۸٪ |
+| در **هر ۳** دور رسید ← `verified/` | **۲٬۷۶۵** | **۴۲٫۷٪** |
+| … به‌عنوان سرور متمایز (IP:پورت) | ۱٬۰۵۲ | — |
+| … به‌عنوان IP متمایز ← `resilient/` | **۹۳۷** | — |
 
-دورها با فاصلهٔ ۲۰ ثانیه اجرا می‌شوند و لینکی که یک دور را رد شود دوباره تست نمی‌شود؛ برای همین تعداد هدف‌های متمایزِ موفق از دوری به دور بعد کم می‌شود (**۹۸۴ / ۹۴۸ / ۹۳۶**). فقط **۱۹** لینک (۱٫۰٪ از همهٔ آن‌هایی که حتی یک بار کار کردند) یک دور را پاس کردند و در دور بعدی رد شدند — این همان شمارهٔ `flaky` است. در این مجموعه ناپایداری اثر کوچکی است؛ اسم مستعار اثر بزرگ است.
+دورها با فاصلهٔ ۲۰ ثانیه اجرا می‌شوند. نشانی‌های هر دامنه بین دورها پخش می‌شوند و لینکی که یک دور را رد شود دوباره تست نمی‌شود؛ پس هدف‌های متمایزِ موفق در هر دور (**۳٬۰۵۷ / ۲٬۶۵۳ / ۲٬۴۲۱**) یک مجموعهٔ ثابت نیستند که سه بار شمرده شده باشد. فقط **۳۷** لینک (۱٫۳٪ از همهٔ آن‌هایی که حتی یک بار کار کردند) یک دور را پاس کردند و در دور بعدی رد شدند — این همان شمارهٔ `flaky` است. در این مجموعه ناپایداری اثر کوچکی است؛ اسم مستعار اثر بزرگ است.
 
 </details>
 
 > ### ⚠️ قبل از نقل کردن این درصد، این را بخوان
 >
-> **۵۵٪ یک عدد ثابت نیست و ادعایی دربارهٔ اتصال تو هم نیست.** از **یک سرور اجرای GitHub، در آمریکا، در یک لحظه** اندازه‌گیری شده. پروکسی‌ای که از آن سرور رد می‌شود ممکن است از تهران یا مسکو کار کند — و برعکس هم دقیقاً درست است؛ فیلترینگ هم پروکسی‌هایی را می‌بندد که سرور تست به آن‌ها دسترسی دارد.
+> **۴۳٪ یک عدد ثابت نیست و ادعایی دربارهٔ اتصال تو هم نیست.** از **یک سرور اجرای GitHub، در آمریکا، در یک لحظه** اندازه‌گیری شده. پروکسی‌ای که از آن سرور رد می‌شود ممکن است از تهران یا مسکو کار کند — و برعکس هم دقیقاً درست است؛ فیلترینگ هم پروکسی‌هایی را می‌بندد که سرور تست به آن‌ها دسترسی دارد.
 >
 > پس: **`verified/` یعنی «این پروکسی از دستگاهی که تست را اجرا کرد یک درخواست واقعی را به تلگرام رساند» — نه «این پروکسی برای تو کار می‌کند».** عددهای دقیق همان نسخه‌ای که دانلود می‌کنی، و محل تست، در [`index.json`](#live-metadata) و [`health.json`](#source-health) ثبت شده‌اند. **به آن فایل‌ها بیشتر از هر عددی که در متن این README نوشته شده اعتماد کن**؛ متن README ذاتاً عکسی تاریخ‌دار است.
 
@@ -369,14 +369,14 @@ workflow بعد از هر انتشار، کش پرکاربردترین فایل�
 
 | | |
 |:--|:--|
-| **اندازهٔ دسته‌ها** | `all` ۳٬۴۶۵ · `verified` ۱٬۹۱۹ · `resilient` ۳۶۶ · `stable` ۳۴۶ · `classic` ۱۷۷ · `faketls` ۱۰۹ · `fast` ۱۰۵ · `secure` ۹۲ · `top100` ۱۰۰ |
-| **Top 100** | ۱۰۰ از ۱۰۰ اثبات‌شده (معیار `stable`) · ۴۷ شبکه · سقف شبکه ۵ (بالا نرفت) |
-| **تمرکز** | بزرگ‌ترین IP با ۱٬۰۳۳ لینک (۵۳٫۸٪ لینک‌های تأییدشده) · بزرگ‌ترین شبکه `79.182.27.0/24`، همان ۱٬۰۳۳ لینک |
-| **رد شده** (لینک) | `tcp:timeout` ۶۷۱ · `dns` ۲۸۱ · `tcp:ConnectionRefusedError` ۲۲۷ · `tls:bad-hello` ۱۳۴ · `eof` ۸۰ · `ConnectionResetError` ۵۰ · `dc:bad-frame` ۳۰ · `multi-ip:some-addresses-fail` ۲۸ · `timeout` ۲۱ · `flaky` ۱۹ · `tcp:OSError` ۳ · `non-public-ip` ۱ · `tls:hmac-mismatch` ۱ — **جمعاً ۱٬۵۴۶، دقیقاً همهٔ لینک‌هایی که تأیید نشدند** |
-| **تست** | ۲٬۴۱۹ هدف متمایز `(ip, port, secret)` · ۱٬۹۴۸ سرور متمایز |
-| **منابع** | ۲۴ منبع (۱۶ فایل GitHub + ۸ کانال تلگرام) · هر ۲۴ پروکسی برگرداندند · ۱۳ منبع سرورهایی آوردند که هیچ منبع دیگری نداشت |
-| **کشور سرورها** | ۲۲ (بر اساس DB-IP Lite) |
-| **زمان مراحل** | دانلود ۰٫۷۹ ثانیه · DNS ۳۷٫۱۳ ثانیه · تست ۸۸٫۹۲ ثانیه |
+| **اندازهٔ دسته‌ها** | `all` ۶٬۴۷۵ · `verified` ۲٬۷۶۵ · `resilient` ۹۳۷ · `stable` ۷۶۵ · `classic` ۵۱۷ · `faketls` ۲۴۴ · `fast` ۲۳۸ · `secure` ۲۰۳ · `top100` ۱۰۰ |
+| **Top 100** | ۱۰۰ از ۱۰۰ اثبات‌شده (معیار `stable`) · ۵۲ شبکه · سقف شبکه ۵ (بالا نرفت) |
+| **تمرکز** | بزرگ‌ترین IP با ۱۴۵ لینک (۵٫۲٪ لینک‌های تأییدشده) · بزرگ‌ترین شبکه `AS24940` با ۷۰۳ لینک (۲۵٫۴٪) |
+| **رد شده** (لینک) | `tcp:timeout` ۱٬۵۴۶ · `dns` ۵۹۹ · `tcp:ConnectionRefusedError` ۴۲۹ · `tls:hmac-mismatch` ۲۹۶ · `eof` ۲۶۴ · `tls:bad-hello` ۱۵۵ · `dc:bad-frame` ۱۱۱ · `ConnectionResetError` ۹۳ · `timeout` ۹۳ · `multi-ip:some-addresses-fail` ۵۰ · `flaky` ۳۷ · `tcp:ConnectionResetError` ۲۸ · `tcp:OSError` ۵ · `non-public-ip` ۴ — **جمعاً ۳٬۷۱۰، دقیقاً همهٔ لینک‌هایی که تأیید نشدند** |
+| **تست** | ۸٬۸۹۳ هدف متمایز `(ip, port, secret)` · ۴٬۲۸۴ سرور متمایز |
+| **منابع** | ۲۶ منبع (۱۹ فایل GitHub + ۷ کانال تلگرام) · ۲۶ منبع پروکسی برگرداندند · ۱۴ منبع سرورهایی آوردند که هیچ منبع دیگری نداشت · ۳۱ لینک از حافظه آمد |
+| **کشور سرورها** | ۳۰ (بر اساس DB-IP Lite) |
+| **زمان مراحل** | دانلود ۱٫۱۰ ثانیه · DNS ۴۳٫۸۱ ثانیه · تست ۳۱۱٫۶۷ ثانیه |
 
 </details>
 
@@ -600,19 +600,19 @@ https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/health.json
 
 ```jsonc
 {
-  "updated": "2026-10-28T15:54:58Z",
+  "updated": "2026-12-28T22:09:13Z",
   "runner": { "loc": "US", "colo": "ORD" },        // where the test ran from (never its IP)
-  "per_round_ok_targets": [984, 948, 936],          // distinct targets that passed, per round
-  "timings_s": { "fetch": 0.79, "dns": 37.13, "probe": 88.92 },
-  "reasons": { "tcp:timeout": 671, "dns": 281, "tcp:ConnectionRefusedError": 227,
-               "tls:bad-hello": 134, "eof": 80, "flaky": 19 /* … */ },
+  "per_round_ok_targets": [3057, 2653, 2421],       // distinct targets that passed, per round
+  "timings_s": { "fetch": 1.1, "dns": 43.81, "probe": 311.67 },
+  "reasons": { "tcp:timeout": 1546, "dns": 599, "tcp:ConnectionRefusedError": 429,
+               "tls:hmac-mismatch": 296, "eof": 264, "flaky": 37 /* … */ },
   "sources": [
     { "id": "tgmtproxy", "kind": "github", "status": "ok", "http": 200, "attempts": 1,
-      "ms": 253, "found": 900, "verified": 895, "exclusive_verified_servers": 50,
+      "ms": 126, "found": 856, "verified": 511, "exclusive_verified_servers": 24,
       "error": null }
-    /* … 23 more … */
+    /* … 25 more … */
   ],
-  "operators": [ { "asn": 24940, "org": "Hetzner Online GmbH", "links": 399 } /* … */ ],
+  "operators": [ { "asn": 24940, "org": "Hetzner Online GmbH", "links": 703 } /* … */ ],
   "geoip": "DB-IP Lite (CC BY 4.0)"
 }
 ```
@@ -622,7 +622,7 @@ https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/health.json
 سه نکته که دانستنش می‌ارزد:
 
 - **`runner`** کشور و colo کلادفلرِ جایی است که *تست* از آن اجرا شده — مهم‌ترین هشدار هنگام خواندن هر درصد موفقیت. نشانی IP سرور تست عمداً هیچ‌وقت منتشر نمی‌شود.
-- **`reasons`** دلیل رد شدن هر لینک را می‌گوید (تعداد لینک؛ در اجرای بالا جمعشان دقیقاً ۱٬۵۴۶ لینکی است که تأیید نشدند)، تا منبعی که شروع به فرستادن آشغال کند دیده شود، نه این‌که فقط بی‌صدا خروجی را کوچک کند.
+- **`reasons`** دلیل رد شدن هر لینک را می‌گوید (تعداد لینک؛ در اجرای بالا جمعشان دقیقاً ۳٬۷۱۰ لینکی است که تأیید نشدند)، تا منبعی که شروع به فرستادن آشغال کند دیده شود، نه این‌که فقط بی‌صدا خروجی را کوچک کند.
 - **`exclusive_verified_servers`** به روش leave-one-out حساب می‌شود: سرورهای تأییدشده‌ای که اگر این منبع حذف شود از بین می‌روند. این تنها عددی است که جای یک منبع را در این‌جا توجیه می‌کند.
 
 ## 📈 داشبورد زنده

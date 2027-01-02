@@ -288,28 +288,28 @@ This block is not a screenshot. The bot regenerates it on every run from the sam
 that describes the lists, so it cannot drift from them:
 
 <!-- LIVE:BEGIN -->
-**Last update:** `2026-12-28T22:09:13Z` · tested from `US` (Cloudflare colo `ORD`)
+**Last update:** `2027-01-02T17:53:32Z` · tested from `US` (Cloudflare colo `LAX`)
 
 | Stage | Count |
 |---|---:|
-| links in this run (all sources, deduplicated) | 6,475 |
-| … of them remembered: worked in the last 2 days, but no source lists them now | 31 |
-| unique servers (IP:port) probed | 4,284 |
-| **verified in all 3 rounds** (links) | **2,765** |
-| the same, counted as **real servers** | **1,052** (937 IPs) |
-| largest single IP's share of verified links | 145 (5.2%) |
-| largest network's (`AS24940`) share of verified links | 703 (25.4%) |
+| links in this run (all sources, deduplicated) | 6,694 |
+| … of them remembered: worked in the last 2 days, but no source lists them now | 331 |
+| unique servers (IP:port) probed | 4,504 |
+| **verified in all 3 rounds** (links) | **3,004** |
+| the same, counted as **real servers** | **1,450** (1,255 IPs) |
+| largest single IP's share of verified links | 212 (7.1%) |
+| largest network's (`AS215133`) share of verified links | 964 (32.1%) |
 
-`resilient` 937 · `fast` 238 · `stable` 765 · `verified` 2765 · `faketls` 244 · `secure` 203 · `classic` 517 · `all` 6475
+`resilient` 1255 · `fast` 322 · `stable` 1123 · `verified` 3004 · `faketls` 421 · `secure` 175 · `classic` 692 · `all` 6694
 
-[🇮🇷 IR 448](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IR.txt) [🇩🇪 DE 161](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/DE.txt) [🇳🇱 NL 90](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/NL.txt) [🇫🇮 FI 74](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FI.txt) [🇺🇸 US 27](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/US.txt) [🇵🇱 PL 26](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/PL.txt) [🇭🇰 HK 22](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/HK.txt) [🇷🇺 RU 15](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RU.txt) [🇫🇷 FR 11](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FR.txt) [🇬🇧 GB 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/GB.txt) [🇷🇴 RO 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RO.txt) [🇸🇪 SE 9](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SE.txt)
+[🇮🇷 IR 552](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/IR.txt) [🇳🇱 NL 168](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/NL.txt) [🇩🇪 DE 114](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/DE.txt) [🇮🇩 ID 110](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/ID.txt) [🇵🇱 PL 97](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/PL.txt) [🇫🇮 FI 46](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FI.txt) [🇺🇸 US 37](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/US.txt) [🇬🇧 GB 28](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/GB.txt) [🇷🇺 RU 26](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/RU.txt) [🇭🇰 HK 19](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/HK.txt) [🇫🇷 FR 11](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/FR.txt) [🇸🇪 SE 10](https://raw.githubusercontent.com/0xRadikal/Free-Telegram-Proxy/main/countries/SE.txt)
 <!-- LIVE:END -->
 
 **The two rows that matter are "verified links" and "real servers".** In the run of
-`2026-10-28T15:54:58Z` (tested from 🇺🇸 US, Cloudflare colo `ORD`), **1,919** verified links
-pointed at only **409** servers on **366** IPs — and a single IP held **1,033** of them
-(**53.8 %**). Counting links alone would have overstated the number of distinct server IPs
-**5.2×**. That gap is the entire reason `resilient/` (one link per server IP) and the Top 100
+`2026-12-28T22:09:13Z` (tested from 🇺🇸 US, Cloudflare colo `ORD`), **2,765** verified links
+pointed at only **1,052** servers on **937** IPs — and a single IP held **145** of them
+(**5.2 %**). Counting links alone would have overstated the number of distinct server IPs
+**3.0×**. That gap is the entire reason `resilient/` (one link per server IP) and the Top 100
 network cap exist.
 
 <details>
@@ -317,24 +317,25 @@ network cap exist.
 
 | Stage | Links | Share of pool |
 |:--|--:|--:|
-| collected from 24 sources, deduplicated | 3,465 | 100 % |
-| hostname resolved | 3,184 | 91.9 % |
-| TCP connection accepted | 2,261 | 65.3 % |
-| relayed to a Telegram DC **at least once** | 1,938 | 55.9 % |
-| relayed in **all 3** rounds → `verified/` | **1,919** | **55.4 %** |
-| … as distinct servers (IP:port) | 409 | — |
-| … as distinct IPs → `resilient/` | **366** | — |
+| 26 sources and the memory of working links, deduplicated | 6,475 | 100 % |
+| hostname resolved | 5,876 | 90.7 % |
+| TCP connection accepted | 3,850 | 59.5 % |
+| relayed to a Telegram DC **at least once** | 2,836 | 43.8 % |
+| relayed in **all 3** rounds → `verified/` | **2,765** | **42.7 %** |
+| … as distinct servers (IP:port) | 1,052 | — |
+| … as distinct IPs → `resilient/` | **937** | — |
 
-Rounds run 20 s apart and a link that fails a round is not dialled again, so the distinct
-targets that passed shrink from round to round (**984 / 948 / 936**). Only **19** links
-(1.0 % of everything that ever worked) passed a round and then failed a later one — that is
-the `flaky` count. For this pool, flakiness is a small effect; aliasing is the large one.
+Rounds run 20 s apart. The addresses of a hostname are spread over them and a link that fails
+is not dialled again, so the distinct targets that passed (**3,057 / 2,653 / 2,421**) are not one set
+counted three times. Only **37** links (1.3 % of everything that ever worked) passed a round
+and then failed a later one — that is the `flaky` count. For this pool, flakiness is a small
+effect; aliasing is the large one.
 
 </details>
 
 > ### ⚠️ Read this before quoting the percentage
 >
-> **55 % is not a constant, and it is not a claim about your connection.** It was measured
+> **43 % is not a constant, and it is not a claim about your connection.** It was measured
 > from **one GitHub-hosted runner, in the United States, at one moment**. A proxy that fails
 > from that runner may work from Tehran or Moscow — and the reverse is just as true; censors
 > also block proxies that the runner can reach.
@@ -351,14 +352,14 @@ the `flaky` count. For this pool, flakiness is a small effect; aliasing is the l
 
 | | |
 |:--|:--|
-| **Tier sizes** | `all` 3,465 · `verified` 1,919 · `resilient` 366 · `stable` 346 · `classic` 177 · `faketls` 109 · `fast` 105 · `secure` 92 · `top100` 100 |
-| **Top 100** | 100 of 100 proven (the `stable` bar) · 47 networks · network cap 5 (not raised) |
-| **Concentration** | largest IP 1,033 links (53.8 % of verified) · largest network `79.182.27.0/24`, the same 1,033 |
-| **Rejected** (links) | `tcp:timeout` 671 · `dns` 281 · `tcp:ConnectionRefusedError` 227 · `tls:bad-hello` 134 · `eof` 80 · `ConnectionResetError` 50 · `dc:bad-frame` 30 · `multi-ip:some-addresses-fail` 28 · `timeout` 21 · `flaky` 19 · `tcp:OSError` 3 · `non-public-ip` 1 · `tls:hmac-mismatch` 1 — **1,546 total, exactly every link that was not verified** |
-| **Probing** | 2,419 distinct `(ip, port, secret)` targets · 1,948 distinct servers |
-| **Sources** | 24 configured (16 GitHub + 8 Telegram channels) · 24 returned proxies · 13 contributed servers no other source had |
-| **Server countries** | 22 (by DB-IP Lite) |
-| **Stage timings** | fetch 0.79 s · DNS 37.13 s · probe 88.92 s |
+| **Tier sizes** | `all` 6,475 · `verified` 2,765 · `resilient` 937 · `stable` 765 · `classic` 517 · `faketls` 244 · `fast` 238 · `secure` 203 · `top100` 100 |
+| **Top 100** | 100 of 100 proven (the `stable` bar) · 52 networks · network cap 5 (not raised) |
+| **Concentration** | largest IP 145 links (5.2 % of verified) · largest network `AS24940`, 703 links (25.4 %) |
+| **Rejected** (links) | `tcp:timeout` 1,546 · `dns` 599 · `tcp:ConnectionRefusedError` 429 · `tls:hmac-mismatch` 296 · `eof` 264 · `tls:bad-hello` 155 · `dc:bad-frame` 111 · `ConnectionResetError` 93 · `timeout` 93 · `multi-ip:some-addresses-fail` 50 · `flaky` 37 · `tcp:ConnectionResetError` 28 · `tcp:OSError` 5 · `non-public-ip` 4 — **3,710 total, exactly every link that was not verified** |
+| **Probing** | 8,893 distinct `(ip, port, secret)` targets · 4,284 distinct servers |
+| **Sources** | 26 configured (19 GitHub + 7 Telegram channels) · 26 returned proxies · 14 contributed servers no other source had · 31 links came from the memory |
+| **Server countries** | 30 (by DB-IP Lite) |
+| **Stage timings** | fetch 1.10 s · DNS 43.81 s · probe 311.67 s |
 
 </details>
 
@@ -595,19 +596,19 @@ the file from the snapshot above, abridged:
 
 ```jsonc
 {
-  "updated": "2026-10-28T15:54:58Z",
+  "updated": "2026-12-28T22:09:13Z",
   "runner": { "loc": "US", "colo": "ORD" },        // where the test ran from (never its IP)
-  "per_round_ok_targets": [984, 948, 936],          // distinct targets that passed, per round
-  "timings_s": { "fetch": 0.79, "dns": 37.13, "probe": 88.92 },
-  "reasons": { "tcp:timeout": 671, "dns": 281, "tcp:ConnectionRefusedError": 227,
-               "tls:bad-hello": 134, "eof": 80, "flaky": 19 /* … */ },
+  "per_round_ok_targets": [3057, 2653, 2421],       // distinct targets that passed, per round
+  "timings_s": { "fetch": 1.1, "dns": 43.81, "probe": 311.67 },
+  "reasons": { "tcp:timeout": 1546, "dns": 599, "tcp:ConnectionRefusedError": 429,
+               "tls:hmac-mismatch": 296, "eof": 264, "flaky": 37 /* … */ },
   "sources": [
     { "id": "tgmtproxy", "kind": "github", "status": "ok", "http": 200, "attempts": 1,
-      "ms": 253, "found": 900, "verified": 895, "exclusive_verified_servers": 50,
+      "ms": 126, "found": 856, "verified": 511, "exclusive_verified_servers": 24,
       "error": null }
-    /* … 23 more … */
+    /* … 25 more … */
   ],
-  "operators": [ { "asn": 24940, "org": "Hetzner Online GmbH", "links": 399 } /* … */ ],
+  "operators": [ { "asn": 24940, "org": "Hetzner Online GmbH", "links": 703 } /* … */ ],
   "geoip": "DB-IP Lite (CC BY 4.0)"
 }
 ```
@@ -618,7 +619,7 @@ Three details worth knowing:
   important caveat when reading any success rate. The runner's IP address is deliberately
   never published.
 - **`reasons`** names why each rejected link was rejected (link counts; in the snapshot they
-  add up to exactly the 1,546 links that were not verified), so a source that starts emitting
+  add up to exactly the 3,710 links that were not verified), so a source that starts emitting
   garbage becomes visible instead of just quietly shrinking the output.
 - **`exclusive_verified_servers`** is leave-one-out: the verified servers that would disappear
   if this source were removed. It is the only number that justifies a source's place here.
